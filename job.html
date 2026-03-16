@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Portal | FPSSA Tanzania</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .hero-fade-up {
+            opacity: 0;
+            animation: heroFadeUpAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes heroFadeUpAnim {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-delay-100 { animation-delay: 100ms; }
+        .hero-delay-200 { animation-delay: 200ms; }
+        .hero-delay-300 { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="pt-[100px] lg:pt-[140px] text-gray-800 bg-[#fdfdfd] overflow-x-hidden">
+
+    <div id="header-placeholder"></div>
+
+    <section class="relative pt-12 sm:pt-16 pb-12 sm:pb-20 lg:pt-32 lg:pb-48 bg-fpso-dark overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-fpso-green/20 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center lg:text-left">
+            <div class="max-w-4xl">
+                <div class="hero-fade-up inline-flex items-center justify-center lg:justify-start gap-4 mb-6">
+                    <span class="h-[2px] w-8 lg:w-12 bg-fpso-yellow"></span>
+                    <span class="text-fpso-yellow font-black text-[10px] uppercase tracking-[0.4em]">Career Portal</span>
+                </div>
+                <h1 class="hero-fade-up hero-delay-100 text-3xl sm:text-4xl lg:text-7xl font-black text-white leading-tight tracking-tighter mb-8">
+                    Exclusive Opportunities for <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-fpso-green to-emerald-400">
+                        Procurement Leaders.
+                    </span>
+                </h1>
+                <p class="hero-fade-up hero-delay-200 text-slate-400 text-base sm:text-lg font-light max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Connect with top-tier logistics firms, government agencies, and corporate partners looking for the next generation of supply chain talent.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container mx-auto px-6 relative z-20 -mt-16">
+        <div class="hero-fade-up hero-delay-300 bg-white/90 backdrop-blur-xl p-4 lg:p-6 rounded-3xl shadow-2xl border border-white flex flex-col md:flex-row gap-4 items-center">
+            
+            <div class="relative flex-grow w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="job-search" placeholder="Search by Job Title, Company, or City..." 
+                       class="w-full pl-14 pr-6 py-4 bg-slate-50 border border-transparent rounded-2xl focus:bg-white focus:border-fpso-green/30 focus:shadow-[0_10px_30px_rgba(44,134,11,0.1)] outline-none text-sm font-bold text-fpso-dark transition-all">
+            </div>
+
+            <div class="relative w-full md:w-64 flex-shrink-0">
+                <i class="fa-solid fa-filter absolute left-6 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <select id="job-filter" class="w-full pl-14 pr-10 py-4 bg-slate-50 border border-transparent rounded-2xl focus:bg-white focus:border-fpso-dark/30 outline-none text-sm font-bold text-fpso-dark appearance-none cursor-pointer transition-all">
+                    <option value="all">All Job Types</option>
+                    <option value="internship">Internship</option>
+                    <option value="full-time">Full Time</option>
+                    <option value="graduate">Graduate Program</option>
+                    <option value="part-time">Part Time</option>
+                </select>
+                <i class="fa-solid fa-chevron-down absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+            </div>
+            
+            <button class="w-full md:w-auto px-8 py-4 bg-fpso-dark text-white font-black text-sm rounded-2xl hover:bg-fpso-green transition-all shadow-md flex-shrink-0">
+                Search
+            </button>
+        </div>
+    </div>
+
+    <section class="py-16 lg:py-24 relative z-10">
+        <div class="container mx-auto px-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <div class="lg:col-span-8">
+                    
+                    <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-100">
+                        <h3 class="text-sm font-black uppercase tracking-widest text-slate-400">Active Opportunities</h3>
+                        <span class="text-xs font-bold text-fpso-green bg-fpso-green/10 px-3 py-1 rounded-md">4 Positions Open</span>
+                    </div>
+
+                    <div id="job-listings-container" class="space-y-6 stagger-group">
+                        
+                        <article class="job-card stagger-item bg-white p-8 lg:p-10 rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 hover:border-fpso-green group flex flex-col relative overflow-hidden" 
+                                 data-type="internship" data-keywords="logistics supply chain dodoma internship">
+                            
+                            <div class="absolute left-0 top-0 bottom-0 w-2 bg-fpso-green"></div>
+
+                            <div class="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                                        <h3 class="text-2xl lg:text-3xl font-black text-fpso-dark leading-tight group-hover:text-fpso-green transition-colors">Procurement Intern</h3>
+                                        <span class="bg-fpso-green/10 text-fpso-green text-[10px] font-black px-3 py-1 rounded-md uppercase tracking-widest border border-fpso-green/20">Internship</span>
+                                    </div>
+                                    <p class="text-slate-500 font-bold text-sm tracking-wide">Global Logistics Corp</p>
+                                </div>
+                                <a href="login.html" class="flex-shrink-0 px-8 py-3 bg-fpso-utility text-fpso-dark font-black text-xs uppercase tracking-widest rounded-xl hover:bg-fpso-green hover:text-white transition-all border border-slate-200 hover:border-fpso-green shadow-sm">
+                                    Apply Now
+                                </a>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-slate-400 mb-8 p-4 bg-slate-50 rounded-2xl">
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-location-dot w-4 text-fpso-green"></i> Dodoma, Tanzania</span>
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-clock w-4 text-fpso-green"></i> 3 Months Duration</span>
+                                <span class="flex items-center text-red-500"><i class="fa-solid fa-calendar-xmark w-4 text-red-500"></i> Closes: Jan 30</span>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">
+                                Assist the Supply Chain team with vendor onboarding, purchase order processing, and market analysis. Excellent opportunity for 3rd and 4th-year students looking to gain practical field experience before graduation.
+                            </p>
+                        </article>
+
+                        <article class="job-card stagger-item bg-white p-8 lg:p-10 rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 hover:border-fpso-dark group flex flex-col relative overflow-hidden" 
+                                 data-type="full-time" data-keywords="analyst data government dar es salaam full time">
+                            
+                            <div class="absolute left-0 top-0 bottom-0 w-2 bg-fpso-dark"></div>
+
+                            <div class="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                                        <h3 class="text-2xl lg:text-3xl font-black text-fpso-dark leading-tight group-hover:text-fpso-green transition-colors">Junior Sourcing Analyst</h3>
+                                        <span class="bg-fpso-dark/10 text-fpso-dark text-[10px] font-black px-3 py-1 rounded-md uppercase tracking-widest border border-fpso-dark/20">Full Time</span>
+                                    </div>
+                                    <p class="text-slate-500 font-bold text-sm tracking-wide">Public Sector Procurement Agency</p>
+                                </div>
+                                <a href="login.html" class="flex-shrink-0 px-8 py-3 bg-fpso-utility text-fpso-dark font-black text-xs uppercase tracking-widest rounded-xl hover:bg-fpso-dark hover:text-white transition-all border border-slate-200 hover:border-fpso-dark shadow-sm">
+                                    Apply Now
+                                </a>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-slate-400 mb-8 p-4 bg-slate-50 rounded-2xl">
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-location-dot w-4 text-fpso-dark"></i> Dar es Salaam</span>
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-briefcase w-4 text-fpso-dark"></i> Entry Level</span>
+                                <span class="flex items-center text-red-500"><i class="fa-solid fa-calendar-xmark w-4 text-red-500"></i> Closes: Dec 15</span>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">
+                                Responsible for bid evaluation, contract monitoring, and ensuring compliance with national procurement regulations. Recent graduates with strong analytical skills and a solid understanding of public sector laws are encouraged to apply.
+                            </p>
+                        </article>
+
+                        <article class="job-card stagger-item bg-white p-8 lg:p-10 rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 hover:border-fpso-yellow group flex flex-col relative overflow-hidden" 
+                                 data-type="graduate" data-keywords="trainee graduate rotational mwanza">
+                            
+                            <div class="absolute left-0 top-0 bottom-0 w-2 bg-fpso-yellow"></div>
+
+                            <div class="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                                        <h3 class="text-2xl lg:text-3xl font-black text-fpso-dark leading-tight group-hover:text-fpso-green transition-colors">Graduate Trainee</h3>
+                                        <span class="bg-fpso-yellow/20 text-fpso-dark text-[10px] font-black px-3 py-1 rounded-md uppercase tracking-widest border border-fpso-yellow/40">Grad Program</span>
+                                    </div>
+                                    <p class="text-slate-500 font-bold text-sm tracking-wide">East Africa Manufacturing PLC</p>
+                                </div>
+                                <a href="login.html" class="flex-shrink-0 px-8 py-3 bg-fpso-utility text-fpso-dark font-black text-xs uppercase tracking-widest rounded-xl hover:bg-fpso-yellow hover:text-fpso-dark transition-all border border-slate-200 hover:border-fpso-yellow shadow-sm">
+                                    Apply Now
+                                </a>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-slate-400 mb-8 p-4 bg-slate-50 rounded-2xl">
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-location-dot w-4 text-fpso-yellow"></i> Mwanza, Tanzania</span>
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-rotate w-4 text-fpso-yellow"></i> 12-Month Rotational</span>
+                                <span class="flex items-center text-red-500"><i class="fa-solid fa-calendar-xmark w-4 text-red-500"></i> Closes: Feb 28</span>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">
+                                A comprehensive 12-month rotational program covering strategic sourcing, vendor management, factory floor logistics, and contract law. Perfect for highly driven individuals looking to launch a fast-tracked corporate career.
+                            </p>
+                        </article>
+
+                        <article class="job-card stagger-item bg-white p-8 lg:p-10 rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 hover:border-slate-800 group flex flex-col relative overflow-hidden" 
+                                 data-type="part-time" data-keywords="assistant inventory storekeeper arusha part time">
+                            
+                            <div class="absolute left-0 top-0 bottom-0 w-2 bg-slate-800"></div>
+
+                            <div class="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                                        <h3 class="text-2xl lg:text-3xl font-black text-fpso-dark leading-tight group-hover:text-fpso-green transition-colors">Inventory Assistant</h3>
+                                        <span class="bg-slate-100 text-slate-700 text-[10px] font-black px-3 py-1 rounded-md uppercase tracking-widest border border-slate-200">Part Time</span>
+                                    </div>
+                                    <p class="text-slate-500 font-bold text-sm tracking-wide">Arusha Retail Chain</p>
+                                </div>
+                                <a href="login.html" class="flex-shrink-0 px-8 py-3 bg-fpso-utility text-fpso-dark font-black text-xs uppercase tracking-widest rounded-xl hover:bg-slate-800 hover:text-white transition-all border border-slate-200 hover:border-slate-800 shadow-sm">
+                                    Apply Now
+                                </a>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-slate-400 mb-8 p-4 bg-slate-50 rounded-2xl">
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-location-dot w-4 text-slate-600"></i> Arusha, Tanzania</span>
+                                <span class="flex items-center text-fpso-dark"><i class="fa-solid fa-clock w-4 text-slate-600"></i> Weekends Only</span>
+                                <span class="flex items-center text-fpso-green"><i class="fa-solid fa-bolt w-4 text-fpso-green"></i> Immediate Start</span>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">
+                                We are looking for responsible students to help manage weekend stock counts, verify delivery notes against purchase orders, and assist with digital ledger entries. Flexible hours suitable for those with busy class schedules.
+                            </p>
+                        </article>
+
+                    </div>
+
+                    <div id="job-no-results" class="hidden text-center py-20 bg-white rounded-[3rem] shadow-sm border border-slate-100 mt-6">
+                        <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6 text-slate-300 text-3xl">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-fpso-dark mb-2">No positions found.</h3>
+                        <p class="text-slate-500 text-sm">Try adjusting your filters or searching for different keywords.</p>
+                    </div>
+
+                </div>
+
+                <aside class="lg:col-span-4 space-y-8 relative z-10">
+                    
+                    <div class="bg-fpso-dark p-8 rounded-[2.5rem] shadow-xl text-white relative overflow-hidden reveal-on-scroll">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-fpso-yellow mb-6 text-xl">
+                                <i class="fa-solid fa-id-badge"></i>
+                            </div>
+                            <h3 class="text-2xl font-black mb-3 leading-tight">Need a Professional CV?</h3>
+                            <p class="text-white/70 text-sm mb-8 leading-relaxed">Ensure your resume passes Applicant Tracking Systems (ATS). FPSSA members get free CV templates.</p>
+                            <a href="#" class="block w-full py-4 bg-fpso-yellow text-fpso-dark text-center font-black text-xs uppercase tracking-widest rounded-xl hover:bg-white transition-all shadow-lg">Download Templates</a>
+                        </div>
+                        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-fpso-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 reveal-on-scroll delay-100">
+                        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Career Resources</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl hover:bg-fpso-green hover:text-white text-fpso-dark font-bold text-sm transition-all group">
+                                <span class="flex items-center gap-3"><i class="fa-solid fa-file-contract text-slate-400 group-hover:text-white transition-colors"></i> Interview Tips</span>
+                                <i class="fa-solid fa-chevron-right text-[10px] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                            </a>
+                            <a href="#" class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl hover:bg-fpso-dark hover:text-white text-fpso-dark font-bold text-sm transition-all group">
+                                <span class="flex items-center gap-3"><i class="fa-solid fa-gavel text-slate-400 group-hover:text-white transition-colors"></i> Public Procurement Act</span>
+                                <i class="fa-solid fa-chevron-right text-[10px] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                            </a>
+                            <a href="https://registration.psptb.go.tz" target="_blank" class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl hover:bg-fpso-yellow hover:text-fpso-dark text-fpso-dark font-bold text-sm transition-all group">
+                                <span class="flex items-center gap-3"><i class="fa-solid fa-stamp text-slate-400 group-hover:text-fpso-dark transition-colors"></i> PSPTB Registration</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-50 group-hover:opacity-100 transition-all"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="animation.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('job-search');
+            const filterSelect = document.getElementById('job-filter');
+            const jobCards = document.querySelectorAll('.job-card');
+            const noResults = document.getElementById('job-no-results');
+
+            function filterJobs() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const filterType = filterSelect.value;
+                let hasVisible = false;
+
+                jobCards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    const keywords = card.dataset.keywords ? card.dataset.keywords.toLowerCase() : '';
+                    const type = card.dataset.type;
+
+                    const matchesSearch = text.includes(searchTerm) || keywords.includes(searchTerm);
+                    const matchesType = (filterType === 'all' || type === filterType);
+
+                    if (matchesSearch && matchesType) {
+                        card.style.display = 'flex';
+                        hasVisible = true;
+                        
+                        // Micro-animation on filter
+                        card.animate([
+                            { opacity: 0, transform: 'scale(0.98)' },
+                            { opacity: 1, transform: 'scale(1)' }
+                        ], { duration: 300, easing: 'ease-out' });
+
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (!hasVisible) {
+                    noResults.classList.remove('hidden');
+                } else {
+                    noResults.classList.add('hidden');
+                }
+            }
+
+            if(searchInput && filterSelect) {
+                searchInput.addEventListener('input', filterJobs);
+                filterSelect.addEventListener('change', filterJobs);
+            }
+        });
+    </script>
+</body>
+</html>

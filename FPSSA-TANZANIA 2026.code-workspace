@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../fpssa-tanzania-system-main"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "FPSSA-TANZANIA 2026"
+	}
+}

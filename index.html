@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPSSA Student Portal</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+</head>
+<body class="pt-[80px] md:pt-[140px] text-gray-800"> 
+
+    <div id="header-placeholder"></div>
+    
+<section id="hero" class="relative min-h-[70vh] sm:min-h-screen pt-12 sm:pt-24 pb-12 sm:pb-20 bg-slate-50 flex items-center overflow-hidden">
+        
+        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(#053f81 1.5px, transparent 1.5px); background-size: 32px 32px;"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-20 items-center">
+                
+                <div class="order-2 lg:order-1 relative z-10 flex flex-col justify-center">
+                    
+                    <div class="grid relative min-h-[250px] sm:min-h-[350px] items-center overflow-hidden pr-4">
+                        
+                        <div class="text-slide col-start-1 row-start-1 w-full">
+                            <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white text-fpso-dark font-bold text-xs uppercase tracking-widest mb-4 sm:mb-8 shadow-sm border border-gray-200">
+                                <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-fpso-green opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-fpso-green"></span></span>
+                                Leading the Future
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black text-fpso-dark leading-[1.1] mb-4 sm:mb-6 tracking-tight">
+                                Empowering <br>
+                                <span class="relative inline-block">
+                                    <span class="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-fpso-green to-fpso-dark">Procurement</span>
+                                    <span class="absolute bottom-2 left-0 w-full h-4 bg-fpso-yellow/40 -z-10 transform -skew-x-12"></span>
+                                </span><br>
+                                Leaders.
+                            </h1>
+                            <p class="text-base sm:text-lg text-gray-600 mb-4 sm:mb-6 max-w-lg leading-relaxed border-l-4 border-fpso-yellow pl-5 bg-gradient-to-r from-fpso-utility to-transparent py-2">
+                                Connect with industry professionals, access exclusive training, and excel in the dynamic world of supply chain management across Tanzania.
+                            </p>
+                        </div>
+
+                        <div class="text-slide col-start-1 row-start-1 w-full">
+                            <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white text-fpso-dark font-bold text-xs uppercase tracking-widest mb-4 sm:mb-8 shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-chalkboard-user text-fpso-green"></i> Expert Training
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black text-fpso-dark leading-[1.1] mb-4 sm:mb-6 tracking-tight">
+                                Master Your <br>
+                                <span class="relative inline-block">
+                                    <span class="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-fpso-yellow to-fpso-dark">Supply Chain</span>
+                                </span><br>
+                                Skills.
+                            </h1>
+                            <p class="text-base sm:text-lg text-gray-600 mb-4 sm:mb-6 max-w-lg leading-relaxed border-l-4 border-fpso-green pl-5 bg-gradient-to-r from-fpso-utility to-transparent py-2">
+                                Participate in hands-on workshops and exclusive seminars led by top industry veterans and academic experts.
+                            </p>
+                        </div>
+
+                        <div class="text-slide col-start-1 row-start-1 w-full">
+                            <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white text-fpso-dark font-bold text-xs uppercase tracking-widest mb-4 sm:mb-8 shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-users text-fpso-green"></i> Strong Community
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black text-fpso-dark leading-[1.1] mb-4 sm:mb-6 tracking-tight">
+                                Build a <br>
+                                <span class="relative inline-block">
+                                    <span class="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-fpso-dark">Powerful</span>
+                                </span><br>
+                                Network.
+                            </h1>
+                            <p class="text-base sm:text-lg text-gray-600 mb-4 sm:mb-6 max-w-lg leading-relaxed border-l-4 border-blue-500 pl-5 bg-gradient-to-r from-fpso-utility to-transparent py-2">
+                                Join thousands of students nationwide. Collaborate, share groundbreaking ideas, and forge lifelong professional bonds.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 sm:mt-6 flex flex-wrap gap-4 sm:gap-5 items-center z-20 relative">
+                        <a href="register.html" class="group relative px-6 sm:px-8 py-3 sm:py-4 bg-fpso-dark text-white font-bold rounded-full overflow-hidden transition-all shadow-xl hover:shadow-fpso-dark/30 hover:-translate-y-1">
+                            <span class="relative z-10 flex items-center gap-2">Join the Association <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i></span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-fpso-green to-fpso-dark transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out z-0"></div>
+                        </a>
+                        <a href="about.html" class="px-4 sm:px-6 py-3 sm:py-4 bg-transparent text-fpso-dark font-bold rounded-full hover:bg-fpso-utility transition-colors flex items-center gap-3 group border border-transparent hover:border-gray-200">
+                            <div class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-fpso-green group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative h-[280px] sm:h-[350px] lg:h-[650px] w-full order-1 lg:order-2 mt-8 sm:mt-10 lg:mt-0">
+                    <div class="absolute top-8 -right-8 w-full h-full bg-fpso-green rounded-[40px] -z-10 opacity-20 blur-2xl"></div>
+                    <div class="absolute -bottom-8 -right-8 w-3/4 h-3/4 bg-fpso-yellow rounded-[40px] -z-10 transition-transform hover:translate-x-2 hover:translate-y-2 duration-500"></div>
+                    
+                    <div class="relative w-full h-full rounded-[40px] overflow-hidden shadow-[0_20px_50px_rgba(5,63,129,0.15)] border-8 border-white group">
+                        <img src="IMG/2024(1).jpg" class="hero-img absolute inset-0 w-full h-full object-cover">
+                        <img src="picha/1.jpeg" class="hero-img absolute inset-0 w-full h-full object-cover">
+                        <img src="picha/2.jpeg" class="hero-img absolute inset-0 w-full h-full object-cover">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-tl from-fpso-dark/50 via-transparent to-transparent mix-blend-multiply pointer-events-none"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>>
+
+    <section id="about" class="py-12 lg:py-32 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-24 items-center">
+                
+                <div class="relative reveal-on-scroll order-2 lg:order-1 mt-8 lg:mt-0">
+                    <div class="absolute inset-0 bg-fpso-utility transform translate-x-6 translate-y-6 rounded-[30px] -z-10"></div>
+                    
+                    <div class="rounded-[30px] overflow-hidden shadow-xl border border-gray-100 h-[280px] sm:h-[350px] lg:h-[550px] w-full">
+                        <img src="picha/3.jpeg" alt="FPSSA Leadership" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    
+                    <div class="absolute -bottom-6 lg:bottom-10 -left-4 lg:-left-10 bg-fpso-dark text-white p-4 sm:p-6 rounded-2xl shadow-2xl flex items-center gap-4 sm:gap-5 border-l-4 border-fpso-yellow">
+                        <div class="w-12 sm:w-14 h-12 sm:h-14 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-building-columns text-xl sm:text-2xl text-fpso-yellow"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-black leading-none mb-1">Since 2017</span>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gray-300">National Body</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-on-scroll delay-100 order-1 lg:order-2">
+                    
+                    <div class="flex items-center gap-4 mb-4 sm:mb-6">
+                        <div class="w-12 h-1 bg-fpso-green"></div>
+                        <span class="text-fpso-dark font-bold uppercase tracking-widest text-xs sm:text-sm">Who We Are</span>
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-fpso-dark mb-6 sm:mb-8 leading-[1.15]">
+                        Shaping the Profession from the <span class="text-fpso-green">Grassroots.</span>
+                    </h2>
+                    
+                    <p class="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8 leading-relaxed">
+                        The Federation of Procurement and Supply Students' Associations (FPSSA) Tanzania was established as a visionary, unifying national body. Born from the recognized need to consolidate student voices, we provide a robust and structured platform for practical implementation.
+                    </p>
+                    
+                    <ul class="space-y-3 sm:space-y-5 mb-8 sm:mb-10">
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-fpso-utility/50 rounded-xl hover:bg-fpso-utility transition-colors">
+                            <div class="mt-0.5 flex-shrink-0">
+                                <i class="fa-solid fa-circle-check text-fpso-green text-lg sm:text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-fpso-dark text-sm sm:text-base">Corporate Recognition</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-1">Operating as a legally recognized corporate body with perpetual succession across Tanzania.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-fpso-utility/50 rounded-xl hover:bg-fpso-utility transition-colors">
+                            <div class="mt-0.5 flex-shrink-0">
+                                <i class="fa-solid fa-circle-check text-fpso-green text-lg sm:text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-fpso-dark text-sm sm:text-base">Student Empowerment</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-1">Facilitating the acceptance of core responsibilities for the next generation of professionals.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-fpso-utility/50 rounded-xl hover:bg-fpso-utility transition-colors">
+                            <div class="mt-0.5 flex-shrink-0">
+                                <i class="fa-solid fa-circle-check text-fpso-green text-lg sm:text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-fpso-dark text-sm sm:text-base">Ethical Excellence</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-1">Enabling students to embody and practice the core values and good conduct essential to the industry.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <a href="about.html" class="inline-flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-fpso-dark text-white font-bold text-sm sm:text-base rounded-full hover:bg-fpso-green transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
+                        Read Our Full Mission <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section id="services" class="py-20 lg:py-32 bg-fpso-utility relative">
+        <div class="container mx-auto px-6">
+            
+            <div class="text-center mb-20 reveal-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-black text-fpso-dark mb-4">Our Core Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Empowering students through development, advocacy, and community.</p>
+            </div>
+            
+            <!-- Desktop Grid (Visible on md and above) -->
+            <div class="hidden md:grid grid-cols-3 gap-8">
+                
+                <div class="reveal-on-scroll group bg-white rounded-3xl p-10 shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green transition-all duration-500 relative overflow-hidden z-10">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-fpso-utility rounded-bl-full -z-10 group-hover:bg-fpso-green transition-colors duration-500"></div>
+                    
+                    <div class="w-16 h-16 bg-fpso-dark rounded-full flex items-center justify-center mb-8 text-white group-hover:scale-110 transition-transform duration-500">
+                        <i class="fa-solid fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-fpso-dark mb-4">Career Development</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        We empower leaders by providing hands-on training and specialized workshops, bridging classroom theory with real-world practice.
+                    </p>
+                </div>
+
+                <div class="reveal-on-scroll delay-100 group bg-white rounded-3xl p-10 shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green transition-all duration-500 relative overflow-hidden z-10">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-fpso-utility rounded-bl-full -z-10 group-hover:bg-fpso-green transition-colors duration-500"></div>
+                    
+                    <div class="w-16 h-16 bg-fpso-dark rounded-full flex items-center justify-center mb-8 text-white group-hover:scale-110 transition-transform duration-500">
+                        <i class="fa-solid fa-gavel text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-fpso-dark mb-4">Industry Advocacy</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Serving as the unified national voice for procurement students. We actively represent your interests to professional boards.
+                    </p>
+                </div>
+
+                <div class="reveal-on-scroll delay-200 group bg-white rounded-3xl p-10 shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green transition-all duration-500 relative overflow-hidden z-10">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-fpso-utility rounded-bl-full -z-10 group-hover:bg-fpso-green transition-colors duration-500"></div>
+                    
+                    <div class="w-16 h-16 bg-fpso-dark rounded-full flex items-center justify-center mb-8 text-white group-hover:scale-110 transition-transform duration-500">
+                        <i class="fa-solid fa-handshake text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-fpso-dark mb-4">Community Building</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Building powerful connections among students and stakeholders to promote solidarity and lifelong professional networks.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Mobile Horizontal Scroll (Visible on mobile only) -->
+            <div class="md:hidden">
+                <div class="mobile-scroll-container no-scrollbar" id="services-scroll-container">
+                    <div class="mobile-scroll-item group bg-white rounded-3xl p-10 shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green transition-all duration-500 relative overflow-hidden z-10">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-fpso-utility rounded-bl-full -z-10 group-hover:bg-fpso-green transition-colors duration-500"></div>
+                        <div class="w-16 h-16 bg-fpso-dark rounded-full flex items-center justify-center mb-8 text-white group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-chart-line text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-fpso-dark mb-4">Career Development</h3>
+                        <p class="text-gray-600 leading-relaxed">We empower leaders by providing hands-on training and specialized workshops, bridging classroom theory with real-world practice.</p>
+                    </div>
+                    <div class="mobile-scroll-item group bg-white rounded-3xl p-10 shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green transition-all duration-500 relative overflow-hidden z-10">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-fpso-utility rounded-bl-full -z-10 group-hover:bg-fpso-green transition-colors duration-500"></div>
+                        <div class="w-16 h-16 bg-fpso-dark rounded-full flex items-center justify-center mb-8 text-white group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-gavel text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-fpso-dark mb-4">Industry Advocacy</h3>
+                        <p class="text-gray-600 leading-relaxed">Serving as the unified national voice for procurement students. We actively represent your interests to professional boards.</p>
+                    </div>
+                    <div class="mobile-scroll-item group bg-white rounded-3xl p-10 shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green transition-all duration-500 relative overflow-hidden z-10">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-fpso-utility rounded-bl-full -z-10 group-hover:bg-fpso-green transition-colors duration-500"></div>
+                        <div class="w-16 h-16 bg-fpso-dark rounded-full flex items-center justify-center mb-8 text-white group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-handshake text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-fpso-dark mb-4">Community Building</h3>
+                        <p class="text-gray-600 leading-relaxed">Building powerful connections among students and stakeholders to promote solidarity and lifelong professional networks.</p>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-4 mt-6">
+                    <button class="scroll-button" id="services-scroll-left" onclick="scrollServices(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="scroll-button" id="services-scroll-right" onclick="scrollServices(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="updates" class="py-20 lg:py-32 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal-on-scroll">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black text-fpso-dark">Latest Updates</h2>
+                </div>
+                <a href="news.html" class="hidden md:inline-flex items-center font-bold text-fpso-green hover:text-fpso-dark transition-colors">
+                    View All News <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-gray-200 pt-10">
+                
+                <article class="reveal-on-scroll group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-video">
+                        <img src="picha/6.jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-center pt-1 border-r border-gray-200 pr-4">
+                            <span class="block text-2xl font-black text-fpso-dark leading-none">24</span>
+                            <span class="block text-xs font-bold text-gray-400 uppercase">Oct</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-fpso-green uppercase tracking-wider mb-2 block">Events</span>
+                            <h3 class="font-bold text-xl text-fpso-dark mb-2 group-hover:text-fpso-green transition-colors">Seminar on AI in Supply Chain</h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">The recent seminar gathered over 200 participants to discuss future technologies and automation.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="reveal-on-scroll delay-100 group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-video">
+                        <img src="picha/5.jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-center pt-1 border-r border-gray-200 pr-4">
+                            <span class="block text-2xl font-black text-fpso-dark leading-none">10</span>
+                            <span class="block text-xs font-bold text-gray-400 uppercase">Nov</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-fpso-yellow uppercase tracking-wider mb-2 block">Awards</span>
+                            <h3 class="font-bold text-xl text-fpso-dark mb-2 group-hover:text-fpso-green transition-colors">FPSSA Annual Student Awards</h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">Congratulations to the winners of this year's top procurement student awards for excellence.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="reveal-on-scroll delay-200 group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-video">
+                        <img src="picha/4.jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-center pt-1 border-r border-gray-200 pr-4">
+                            <span class="block text-2xl font-black text-fpso-dark leading-none">05</span>
+                            <span class="block text-xs font-bold text-gray-400 uppercase">Dec</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-fpso-dark uppercase tracking-wider mb-2 block">Partnership</span>
+                            <h3 class="font-bold text-xl text-fpso-dark mb-2 group-hover:text-fpso-green transition-colors">New Corporate Partner</h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">We are proud to welcome XYZ Corp as our new strategic industry partner for 2026.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+            
+            <div class="mt-10 text-center md:hidden">
+                <a href="news.html" class="inline-flex items-center font-bold text-fpso-dark border border-gray-200 px-6 py-3 rounded-full hover:bg-fpso-utility transition-colors">
+                    View All News
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+<section id="clubs" class="py-16 lg:py-32 bg-slate-50 relative overflow-hidden border-t border-gray-200">
+        
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#053f81 1.5px, transparent 1.5px); background-size: 32px 32px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            
+            <div class="text-center mb-16 reveal-on-scroll">
+                <span class="text-fpso-green font-bold tracking-widest uppercase text-sm mb-4 block">Get Involved</span>
+                <h2 class="text-4xl md:text-5xl font-black text-fpso-dark mb-6">Student Clubs & Societies</h2>
+                <div class="w-20 h-1.5 bg-fpso-yellow mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
+                    Discover your niche. Join specialized chapters to deepen your industry knowledge, network with peers, and organize impactful events on campus.
+                </p>
+            </div>
+
+            <!-- Desktop Grid (Visible on md and above) -->
+            <div class="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="reveal-on-scroll group bg-white rounded-[2rem] overflow-hidden shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green/50 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+                    
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="picha/10.jpeg" alt="Logistics Club" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                        
+                        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-fpso-dark shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-users text-fpso-green"></i> 150+ Members
+                        </div>
+                    </div>
+
+                    <div class="p-8 relative flex-grow flex flex-col">
+                        <div class="absolute -top-8 right-8 w-14 h-14 bg-fpso-dark text-fpso-yellow rounded-2xl flex items-center justify-center shadow-lg transform group-hover:-rotate-12 transition-transform duration-500 border-4 border-white">
+                            <i class="fa-solid fa-ship text-xl"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-fpso-dark mb-3 group-hover:text-fpso-green transition-colors duration-300 pr-12">Global Logistics & Shipping</h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed flex-grow">
+                            Dive deep into international trade, maritime logistics, and cross-border supply chain strategies. Perfect for those looking at global operations.
+                        </p>
+                        
+                        <a href="club.html" class="inline-flex items-center font-bold text-fpso-dark uppercase tracking-widest text-sm group-hover:text-fpso-green transition-colors mt-auto">
+                            Explore Chapter <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal-on-scroll delay-100 group bg-white rounded-[2rem] overflow-hidden shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green/50 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+                    
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="picha/8.jpeg" alt="Tech Club" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                        
+                        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-fpso-dark shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-users text-fpso-green"></i> 85+ Members
+                        </div>
+                    </div>
+
+                    <div class="p-8 relative flex-grow flex flex-col">
+                        <div class="absolute -top-8 right-8 w-14 h-14 bg-fpso-green text-white rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition-transform duration-500 border-4 border-white">
+                            <i class="fa-solid fa-microchip text-xl"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-fpso-dark mb-3 group-hover:text-fpso-green transition-colors duration-300 pr-12">Tech & Innovation in SCM</h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed flex-grow">
+                            Explore the future of procurement through AI, blockchain tracking, and automated inventory systems. Build the tech skills the industry demands.
+                        </p>
+                        
+                        <a href="club.html" class="inline-flex items-center font-bold text-fpso-dark uppercase tracking-widest text-sm group-hover:text-fpso-green transition-colors mt-auto">
+                            Explore Chapter <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal-on-scroll delay-200 group bg-white rounded-[2rem] overflow-hidden shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green/50 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+                    
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="picha/9.jpeg" alt="Women in Supply Chain" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                        
+                        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-fpso-dark shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-users text-fpso-green"></i> 200+ Members
+                        </div>
+                    </div>
+
+                    <div class="p-8 relative flex-grow flex flex-col">
+                        <div class="absolute -top-8 right-8 w-14 h-14 bg-fpso-yellow text-fpso-dark rounded-2xl flex items-center justify-center shadow-lg transform group-hover:-rotate-12 transition-transform duration-500 border-4 border-white">
+                            <i class="fa-solid fa-venus text-xl font-black"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-fpso-dark mb-3 group-hover:text-fpso-green transition-colors duration-300 pr-12">Women in Procurement</h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed flex-grow">
+                            A dedicated space empowering female students through mentorship, leadership training, and exclusive networking events with female industry executives.
+                        </p>
+                        
+                        <a href="club.html" class="inline-flex items-center font-bold text-fpso-dark uppercase tracking-widest text-sm group-hover:text-fpso-green transition-colors mt-auto">
+                            Explore Chapter <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mobile Horizontal Scroll (Visible on mobile only) -->
+            <div class="md:hidden">
+                <div class="mobile-scroll-container no-scrollbar" id="clubs-scroll-container">
+                    <div class="mobile-scroll-item group bg-white rounded-[2rem] overflow-hidden shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green/50 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="picha/10.jpeg" alt="Logistics Club" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                            <div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                            <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-fpso-dark shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-users text-fpso-green"></i> 150+ Members
+                            </div>
+                        </div>
+                        <div class="p-8 relative flex-grow flex flex-col">
+                            <div class="absolute -top-8 right-8 w-14 h-14 bg-fpso-dark text-fpso-yellow rounded-2xl flex items-center justify-center shadow-lg transform group-hover:-rotate-12 transition-transform duration-500 border-4 border-white">
+                                <i class="fa-solid fa-ship text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-fpso-dark mb-3 group-hover:text-fpso-green transition-colors duration-300 pr-12">Global Logistics & Shipping</h3>
+                            <p class="text-gray-600 mb-8 leading-relaxed flex-grow">Dive deep into international trade, maritime logistics, and cross-border supply chain strategies. Perfect for those looking at global operations.</p>
+                            <a href="club.html" class="inline-flex items-center font-bold text-fpso-dark uppercase tracking-widest text-sm group-hover:text-fpso-green transition-colors mt-auto">Explore Chapter <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-scroll-item group bg-white rounded-[2rem] overflow-hidden shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green/50 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="picha/8.jpeg" alt="Tech Club" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                            <div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                            <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-fpso-dark shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-users text-fpso-green"></i> 85+ Members
+                            </div>
+                        </div>
+                        <div class="p-8 relative flex-grow flex flex-col">
+                            <div class="absolute -top-8 right-8 w-14 h-14 bg-fpso-green text-white rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition-transform duration-500 border-4 border-white">
+                                <i class="fa-solid fa-microchip text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-fpso-dark mb-3 group-hover:text-fpso-green transition-colors duration-300 pr-12">Tech & Innovation in SCM</h3>
+                            <p class="text-gray-600 mb-8 leading-relaxed flex-grow">Explore the future of procurement through AI, blockchain tracking, and automated inventory systems. Build the tech skills the industry demands.</p>
+                            <a href="club.html" class="inline-flex items-center font-bold text-fpso-dark uppercase tracking-widest text-sm group-hover:text-fpso-green transition-colors mt-auto">Explore Chapter <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-scroll-item group bg-white rounded-[2rem] overflow-hidden shadow-sm border border-gray-100 hover:shadow-2xl hover:border-fpso-green/50 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="picha/9.jpeg" alt="Women in Supply Chain" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                            <div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                            <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold text-fpso-dark shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-users text-fpso-green"></i> 200+ Members
+                            </div>
+                        </div>
+                        <div class="p-8 relative flex-grow flex flex-col">
+                            <div class="absolute -top-8 right-8 w-14 h-14 bg-fpso-yellow text-fpso-dark rounded-2xl flex items-center justify-center shadow-lg transform group-hover:-rotate-12 transition-transform duration-500 border-4 border-white">
+                                <i class="fa-solid fa-venus text-xl font-black"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-fpso-dark mb-3 group-hover:text-fpso-green transition-colors duration-300 pr-12">Women in Procurement</h3>
+                            <p class="text-gray-600 mb-8 leading-relaxed flex-grow">A dedicated space empowering female students through mentorship, leadership training, and exclusive networking events with female industry executives.</p>
+                            <a href="club.html" class="inline-flex items-center font-bold text-fpso-dark uppercase tracking-widest text-sm group-hover:text-fpso-green transition-colors mt-auto">Explore Chapter <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-4 mt-6">
+                    <button class="scroll-button" id="clubs-scroll-left" onclick="scrollClubs(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="scroll-button" id="clubs-scroll-right" onclick="scrollClubs(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center reveal-on-scroll delay-300 hidden md:block">
+                <a href="club.html" class="inline-flex items-center gap-3 px-10 py-4 bg-fpso-dark text-white font-bold rounded-full hover:bg-fpso-green transition-colors shadow-lg hover:shadow-xl hover:-translate-y-1">
+                    View All 12 Active Clubs <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+<section id="jobs" class="py-16 lg:py-32 bg-white relative">
+        
+        <div class="container mx-auto px-6">
+            <!-- Desktop Layout -->
+            <div class="hidden lg:grid grid-cols-12 gap-16">
+                
+                <div class="lg:col-span-4 lg:sticky lg:top-32 h-fit reveal-on-scroll">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-1 bg-fpso-green"></div>
+                        <span class="text-fpso-dark font-bold uppercase tracking-[0.2em] text-xs">Career Gateway</span>
+                    </div>
+                    
+                    <h2 class="text-4xl lg:text-5xl font-black text-fpso-dark mb-8 leading-tight">
+                        Connecting <br>
+                        <span class="text-fpso-green">Talent</span> with <br>
+                        Opportunity.
+                    </h2>
+                    
+                    <p class="text-gray-600 text-lg leading-relaxed mb-10">
+                        FPSSA Tanzania partners with the nation’s leading firms to provide our members with priority access to top-tier procurement and supply chain roles.
+                    </p>
+                    
+                    <div class="bg-fpso-utility p-8 rounded-3xl border border-gray-200">
+                        <h4 class="font-bold text-fpso-dark mb-2 italic">For Employers:</h4>
+                        <p class="text-sm text-gray-500 mb-6">Looking to recruit the next generation of procurement experts?</p>
+                        <a href="contact.html" class="text-fpso-green font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all">
+                            Partner with us <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-4">
+                    
+                    <div class="reveal-on-scroll group bg-white border-b border-gray-100 py-10 px-4 hover:bg-slate-50 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                        <div class="flex-grow">
+                            <div class="flex items-center gap-4 mb-4">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-white bg-fpso-dark px-3 py-1 rounded">Full-Time</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-fpso-green"><i class="fa-solid fa-clock mr-1"></i> New Opening</span>
+                            </div>
+                            <h3 class="text-2xl lg:text-3xl font-bold text-fpso-dark group-hover:text-fpso-green transition-colors mb-2">Senior Procurement Analyst</h3>
+                            <p class="text-gray-500 font-semibold flex items-center gap-3">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-building text-fpso-utility text-sm"></i> Tanzania Revenue Authority</span>
+                                <span class="text-gray-300">|</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-fpso-utility text-sm"></i> Dar es Salaam</span>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="text-right hidden sm:block">
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Apply by</p>
+                                <p class="text-fpso-dark font-bold">25 March, 2026</p>
+                            </div>
+                            <a href="job-details.html" class="w-14 h-14 rounded-full border-2 border-fpso-dark flex items-center justify-center text-fpso-dark group-hover:bg-fpso-dark group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="reveal-on-scroll delay-100 group bg-white border-b border-gray-100 py-10 px-4 hover:bg-slate-50 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                        <div class="flex-grow">
+                            <div class="flex items-center gap-4 mb-4">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-white bg-fpso-green px-3 py-1 rounded">Internship</span>
+                            </div>
+                            <h3 class="text-2xl lg:text-3xl font-bold text-fpso-dark group-hover:text-fpso-green transition-colors mb-2">Supply Chain Logistics Intern</h3>
+                            <p class="text-gray-500 font-semibold flex items-center gap-3">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-building text-fpso-utility text-sm"></i> DP World</span>
+                                <span class="text-gray-300">|</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-fpso-utility text-sm"></i> Tanga Port</span>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="text-right hidden sm:block">
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Apply by</p>
+                                <p class="text-fpso-dark font-bold">02 April, 2026</p>
+                            </div>
+                            <a href="job-details.html" class="w-14 h-14 rounded-full border-2 border-fpso-dark flex items-center justify-center text-fpso-dark group-hover:bg-fpso-dark group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="reveal-on-scroll delay-200 group bg-white border-b border-gray-100 py-10 px-4 hover:bg-slate-50 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                        <div class="flex-grow">
+                            <div class="flex items-center gap-4 mb-4">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-white bg-fpso-dark px-3 py-1 rounded">Contract</span>
+                            </div>
+                            <h3 class="text-2xl lg:text-3xl font-bold text-fpso-dark group-hover:text-fpso-green transition-colors mb-2">Warehouse Operations Lead</h3>
+                            <p class="text-gray-600 font-semibold flex items-center gap-3">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-building text-fpso-utility text-sm"></i> Bakhresa Group</span>
+                                <span class="text-gray-300">|</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-fpso-utility text-sm"></i> Mwanza</span>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="text-right hidden sm:block">
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Apply by</p>
+                                <p class="text-fpso-dark font-bold">15 April, 2026</p>
+                            </div>
+                            <a href="job-details.html" class="w-14 h-14 rounded-full border-2 border-fpso-dark flex items-center justify-center text-fpso-dark group-hover:bg-fpso-dark group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-10 reveal-on-scroll">
+                        <a href="Job.html" class="inline-flex items-center gap-4 text-fpso-dark font-black group">
+                            <span class="border-b-4 border-fpso-yellow pb-1 group-hover:border-fpso-green transition-colors">Explore the Full Career Portal</span>
+                            <i class="fa-solid fa-circle-arrow-right text-2xl text-fpso-green group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mobile Layout -->
+            <div class="lg:hidden">
+                <div class="text-center mb-12 reveal-on-scroll">
+                    <span class="text-fpso-dark font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Career Gateway</span>
+                    <h2 class="text-4xl font-black text-fpso-dark mb-6 leading-tight">
+                        Connecting <br>
+                        <span class="text-fpso-green">Talent</span> with <br>
+                        Opportunity.
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        FPSSA Tanzania partners with the nation's leading firms to provide our members with priority access to top-tier procurement and supply chain roles.
+                    </p>
+                </div>
+
+                <div class="mobile-scroll-container no-scrollbar" id="jobs-scroll-container">
+                    <div class="mobile-scroll-item group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-2xl hover:border-fpso-green transition-all duration-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-white bg-fpso-dark px-3 py-1 rounded">Full-Time</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-fpso-green"><i class="fa-solid fa-clock mr-1"></i> New</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-fpso-dark group-hover:text-fpso-green transition-colors mb-2">Senior Procurement Analyst</h3>
+                        <p class="text-gray-500 text-sm font-semibold flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-building text-fpso-utility text-sm"></i> Tanzania Revenue Authority
+                        </p>
+                        <p class="text-gray-500 text-sm font-semibold flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-location-dot text-fpso-utility text-sm"></i> Dar es Salaam
+                        </p>
+                        <div class="text-right border-t border-gray-100 pt-4">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Apply by</p>
+                            <p class="text-fpso-dark font-bold mb-4">25 March, 2026</p>
+                            <a href="job-details.html" class="inline-flex items-center justify-center w-full py-2 bg-fpso-dark text-white rounded-lg font-bold hover:bg-fpso-green transition-all">
+                                Apply Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-scroll-item group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-2xl hover:border-fpso-green transition-all duration-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-white bg-fpso-green px-3 py-1 rounded">Internship</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-fpso-dark group-hover:text-fpso-green transition-colors mb-2">Supply Chain Logistics Intern</h3>
+                        <p class="text-gray-500 text-sm font-semibold flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-building text-fpso-utility text-sm"></i> DP World
+                        </p>
+                        <p class="text-gray-500 text-sm font-semibold flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-location-dot text-fpso-utility text-sm"></i> Tanga Port
+                        </p>
+                        <div class="text-right border-t border-gray-100 pt-4">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Apply by</p>
+                            <p class="text-fpso-dark font-bold mb-4">02 April, 2026</p>
+                            <a href="job-details.html" class="inline-flex items-center justify-center w-full py-2 bg-fpso-green text-white rounded-lg font-bold hover:bg-fpso-dark transition-all">
+                                Apply Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-scroll-item group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-2xl hover:border-fpso-green transition-all duration-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-white bg-fpso-dark px-3 py-1 rounded">Contract</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-fpso-dark group-hover:text-fpso-green transition-colors mb-2">Warehouse Operations Lead</h3>
+                        <p class="text-gray-600 text-sm font-semibold flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-building text-fpso-utility text-sm"></i> Bakhresa Group
+                        </p>
+                        <p class="text-gray-600 text-sm font-semibold flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-location-dot text-fpso-utility text-sm"></i> Mwanza
+                        </p>
+                        <div class="text-right border-t border-gray-100 pt-4">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Apply by</p>
+                            <p class="text-fpso-dark font-bold mb-4">15 April, 2026</p>
+                            <a href="job-details.html" class="inline-flex items-center justify-center w-full py-2 bg-fpso-dark text-white rounded-lg font-bold hover:bg-fpso-green transition-all">
+                                Apply Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 mt-6">
+                    <button class="scroll-button" id="jobs-scroll-left" onclick="scrollJobs(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="scroll-button" id="jobs-scroll-right" onclick="scrollJobs(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <div class="mt-10 text-center reveal-on-scroll">
+                    <a href="Job.html" class="inline-flex items-center gap-4 text-fpso-dark font-black group">
+                        <span class="border-b-4 border-fpso-yellow pb-1 group-hover:border-fpso-green transition-colors">Explore the Full Career Portal</span>
+                        <i class="fa-solid fa-circle-arrow-right text-2xl text-fpso-green group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+
+
+    <div id="footer-placeholder"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

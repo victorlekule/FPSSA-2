@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Login | FPSSA Tanzania</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .hero-fade-up {
+            opacity: 0;
+            animation: heroFadeUpAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes heroFadeUpAnim {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-delay-100 { animation-delay: 100ms; }
+        .hero-delay-200 { animation-delay: 200ms; }
+
+        /* Error Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 overflow-x-hidden min-h-screen flex flex-col">
+
+    <div id="header-placeholder"></div>
+
+   <main class="flex-grow flex flex-col pt-[140px] lg:pt-[180px] pb-24 px-6 relative z-10">
+        
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-fpso-green/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-fpso-dark/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none -z-10" style="background-image: radial-gradient(#053f81 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="m-auto w-full max-w-5xl bg-white rounded-[2rem] lg:rounded-[3rem] shadow-[0_20px_60px_rgba(5,63,129,0.1)] overflow-hidden flex flex-col md:flex-row relative z-20 border border-white">  
+            <div class="hidden md:flex flex-col justify-between bg-fpso-dark text-white p-12 lg:w-5/12 relative overflow-hidden">
+                <div class="absolute -top-20 -left-20 w-64 h-64 bg-fpso-green/20 rounded-full blur-[60px]"></div>
+                <div class="absolute bottom-0 right-0 w-48 h-48 bg-fpso-yellow/10 rounded-full blur-[60px]"></div>
+
+                <div class="relative z-10 hero-fade-up">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg p-2 mb-10">
+                        <img src="IMG/FPSSA LOGO 1.png" alt="FPSSA Logo" class="w-full h-full object-contain">
+                    </div>
+                    
+                    <h2 class="text-3xl lg:text-4xl font-black mb-4 leading-tight tracking-tight">Welcome back to the <span class="text-fpso-green">Network.</span></h2>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8 font-light pr-4">
+                        Log in to your professional dashboard to access exclusive resources, manage event tickets, and connect with peers across Tanzania.
+                    </p>
+                </div>
+
+                <div class="relative z-10 hero-fade-up hero-delay-200">
+                    <div class="bg-fpso-utility backdrop-blur-md border border-white/10 p-5 rounded-2xl">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fa-solid fa-shield-halved text-fpso-yellow"></i>
+                            <span class="font-bold text-xs uppercase tracking-widest text-fpso-dark">Secure Portal</span>
+                        </div>
+                        <p class="text-xs text-fpso-dark">Authenticated via the National FPSSA Database.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full md:w-7/12 p-8 lg:p-16 relative bg-white" id="form-container">
+                
+                <div class="md:hidden flex items-center gap-3 mb-10">
+                    <div class="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center p-2 border border-slate-200">
+                        <img src="IMG/FPSSA LOGO 1.png" alt="Logo" class="w-full h-full object-contain">
+                    </div>
+                    <span class="font-black text-fpso-dark tracking-tight text-lg">FPSSA Tanzania</span>
+                </div>
+
+                <div class="mb-10 hero-fade-up">
+                    <h1 class="text-3xl lg:text-4xl font-black text-fpso-dark mb-2 tracking-tight">Member Login</h1>
+                    <p class="text-sm text-slate-500">Enter your credentials to access your dashboard.</p>
+                </div>
+
+                <div class="hero-fade-up bg-fpso-green/10 border border-fpso-green/20 rounded-xl p-4 mb-8 flex gap-4 items-start">
+                    <i class="fa-solid fa-circle-info text-fpso-green mt-0.5"></i>
+                    <div>
+                        <p class="text-xs font-bold text-fpso-dark mb-1">Demo Login Credentials</p>
+                        <p class="text-xs text-slate-600">Username: <strong>admin</strong> <br> Password: <strong>password123</strong></p>
+                    </div>
+                </div>
+
+                <div id="login-error" class="hidden mb-6 p-4 bg-red-50 border border-red-200 text-red-600 text-xs font-bold rounded-xl flex items-center gap-3">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Invalid credentials. Please try again.</span>
+                </div>
+
+                <form id="login-form" class="space-y-6 hero-fade-up hero-delay-100">
+                    
+                    <div class="relative group">
+                        <label for="username" class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 pl-1">Username or Student ID</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-5 text-slate-400 group-focus-within:text-fpso-green transition-colors">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="username" required placeholder="e.g. admin" 
+                                class="w-full pl-12 pr-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-bold text-fpso-dark placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <div class="flex justify-between items-center mb-2 px-1">
+                            <label for="password" class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Password</label>
+                            <a href="#" class="text-[10px] font-bold text-fpso-green hover:text-fpso-dark transition-colors">Forgot Password?</a>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-5 text-slate-400 group-focus-within:text-fpso-green transition-colors">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="password" required placeholder="••••••••" 
+                                class="w-full pl-12 pr-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-bold text-fpso-dark placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center pt-2">
+                        <input type="checkbox" id="remember" class="w-4 h-4 border border-slate-300 rounded bg-slate-50 focus:ring-2 focus:ring-fpso-green accent-fpso-green cursor-pointer">
+                        <label for="remember" class="ml-3 text-xs font-medium text-slate-500 cursor-pointer">
+                            Keep me logged in
+                        </label>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" id="login-btn" class="w-full bg-fpso-dark text-white font-black text-xs uppercase tracking-[0.2em] py-4 rounded-xl hover:bg-fpso-green shadow-lg hover:shadow-[0_10px_30px_rgba(44,134,11,0.3)] transition-all duration-300 transform hover:-translate-y-1 flex justify-center items-center gap-3">
+                            Authenticate <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-center text-sm text-slate-500 font-medium mt-8">
+                        Don't have an account? 
+                        <a href="register.html" class="font-black text-fpso-dark hover:text-fpso-green transition-colors underline decoration-2 underline-offset-4">Register Here</a>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="animation.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const errorMsg = document.getElementById('login-error');
+            const loginBtn = document.getElementById('login-btn');
+            const formContainer = document.getElementById('form-container');
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Prevent page reload
+                    
+                    const user = usernameInput.value.trim();
+                    const pass = passwordInput.value.trim();
+                    
+                    // Reset UI
+                    errorMsg.classList.add('hidden');
+                    const originalBtnContent = loginBtn.innerHTML;
+                    
+                    // Loading State
+                    loginBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-lg"></i> Authenticating...';
+                    loginBtn.classList.add('opacity-80', 'pointer-events-none');
+
+                    // Simulate Network Request (800ms delay)
+                    setTimeout(() => {
+                        loginBtn.classList.remove('opacity-80', 'pointer-events-none');
+
+                        // VERIFY DEMO CREDENTIALS
+                        if (user === 'admin' && pass === 'password123') {
+                            
+                            // Success State
+                            loginBtn.classList.remove('bg-fpso-dark', 'hover:bg-fpso-green');
+                            loginBtn.classList.add('bg-fpso-green');
+                            loginBtn.innerHTML = '<i class="fa-solid fa-check text-lg"></i> Access Granted';
+                            
+                            // Redirect after 1 second
+                            setTimeout(() => {
+                                window.location.href = 'dashboard.html';
+                            }, 1000);
+
+                        } else {
+                            
+                            // Error State
+                            errorMsg.classList.remove('hidden');
+                            loginBtn.innerHTML = originalBtnContent; // Reset button
+                            
+                            // Trigger CSS Shake Animation
+                            formContainer.classList.remove('animate-shake');
+                            void formContainer.offsetWidth; // Trigger reflow
+                            formContainer.classList.add('animate-shake');
+                            
+                            // Clear password field
+                            passwordInput.value = '';
+                            passwordInput.focus();
+                        }
+                    }, 800);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

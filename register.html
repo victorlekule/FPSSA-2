@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | FPSSA Tanzania</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .hero-fade-up {
+            opacity: 0;
+            animation: heroFadeUpAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes heroFadeUpAnim {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-delay-100 { animation-delay: 100ms; }
+        .hero-delay-200 { animation-delay: 200ms; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 overflow-x-hidden min-h-screen flex flex-col">
+
+    <div id="header-placeholder"></div>
+
+  <main class="flex-grow pt-[140px] lg:pt-[180px] pb-24 px-6 relative z-10">
+        
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-fpso-green/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-fpso-yellow/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none -z-10" style="background-image: radial-gradient(#053f81 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="mx-auto mt-4 lg:mt-8 bg-white rounded-[2rem] lg:rounded-[3rem] shadow-[0_20px_60px_rgba(5,63,129,0.1)] overflow-hidden flex flex-col lg:flex-row w-full max-w-6xl border border-white relative z-20">  
+            <div class="hidden lg:flex flex-col justify-between bg-fpso-dark text-white p-12 lg:w-5/12 relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-fpso-green/30 rounded-full blur-[80px]"></div>
+                <div class="absolute bottom-10 -right-10 w-48 h-48 bg-fpso-yellow/20 rounded-full blur-[60px]"></div>
+
+                <div class="relative z-10 hero-fade-up">
+                    <div class="flex items-center gap-4 mb-10">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-lg p-2">
+                            <img src="IMG/FPSSA LOGO 1.png" alt="FPSSA Logo" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <p class="text-[9px] uppercase tracking-[0.2em] text-fpso-yellow font-black">National Network</p>
+                            <p class="font-bold text-sm tracking-wide">FPSSA Tanzania</p>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-4xl lg:text-5xl font-black mb-6 leading-[1.1] tracking-tight">Accelerate Your <br><span class="text-fpso-yellow">Procurement</span> Career.</h2>
+                    <p class="text-fpso-utility text-sm leading-relaxed mb-10 font-medium pr-4">
+                        Join an elite network of future supply chain leaders. Access exclusive resources, secure corporate internships, and build your professional identity before you even graduate.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="bg-fpso-utility backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-fpso-dark flex items-center justify-center text-fpso-green"><i class="fa-solid fa-briefcase text-sm text-fpso-utility"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-fpso-dark">Exclusive Job Board</h4>
+                                <p class="text-xs  text-black ">Direct access to graduate programs.</p>
+                            </div>
+                        </div>
+                        <div class="bg-fpso-utility backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-fpso-dark flex items-center justify-center text-fpso-yellow"><i class="fa-solid fa-route text-sm text-fpso-utility"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-fpso-dark">Industrial Tours</h4>
+                                <p class="text-xs text-black">Register for site visits instantly.</p>
+                            </div>
+                        </div>
+                           <div class="bg-fpso-utility backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-fpso-dark flex items-center justify-center text-white"><i class="fa-solid fa-certificate text-sm text-fpso-utility"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-fpso-dark">Digital Certifications</h4>
+                                <p class="text-xs text-black">Track and verify your achievements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-12 pt-8 border-t border-white/10 flex items-center justify-between hero-fade-up hero-delay-200">
+                    <p class="text-[10px] text-fpso-utility font-bold uppercase tracking-widest">&copy; 2026 FPSSA System</p>
+                    <div class="flex gap-2">
+                        <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-7/12 p-8 lg:p-16 relative bg-white">
+                
+                <div class="lg:hidden flex items-center gap-3 mb-10">
+                    <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center p-1.5 border border-slate-200">
+                        <img src="IMG/FPSSA LOGO 1.png" alt="FPSSA Logo" class="w-full h-full object-contain">
+                    </div>
+                    <span class="font-black text-fpso-dark tracking-tight">FPSSA Tanzania</span>
+                </div>
+
+                <div class="mb-10 hero-fade-up">
+                    <h1 class="text-3xl font-black text-fpso-dark mb-2 tracking-tight">Create your account.</h1>
+                    <p class="text-sm text-slate-500">Enter your details to join the national student registry.</p>
+                </div>
+
+                <form action="dashboard.html" method="GET" class="space-y-6 hero-fade-up hero-delay-100"> 
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative group">
+                            <label class="block text-fpso-dark font-bold  uppercase tracking-widest mb-2 pl-1">First Name</label>
+                            <input type="text" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium text-fpso-dark placeholder-slate-400" placeholder="Victor">
+                        </div>
+                        <div class="relative group">
+                            <label class="block text-fpso-dark font-bold  uppercase tracking-widest mb-2 pl-1">Last Name</label>
+                            <input type="text" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium text-fpso-dark placeholder-slate-400" placeholder="Lekule">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative group">
+                            <label class="block text-fpso-dark font-bold uppercase tracking-widest mb-2 pl-1">University / Collage</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-building-columns absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-fpso-green transition-colors"></i>
+                                <select class="w-full pl-12 pr-10 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium text-fpso-dark appearance-none cursor-pointer">
+                                    <option value="" disabled selected>Select Institution</option>
+                                    <option value="tia">Tanzania Institute of Accountancy</option>
+                                    <option value="udom">Univeristy of Dodoma</option>
+                                    <option value="iaa">Institute of Accountancy Arusha</option>
+                                    <option value="cbe">College of Business Education</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <div class="relative group">
+                            <label class="block text-fpso-dark font-bold uppercase tracking-widest mb-2 pl-1">Registration Number</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-id-card absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-fpso-green transition-colors"></i>
+                                <input type="text" class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium text-fpso-dark placeholder-slate-400 uppercase" placeholder="e.g. MZA/BPLM/22/..." required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <label class="block text-fpso-dark font-bold uppercase tracking-widest mb-2 pl-1">Email Address</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-fpso-green transition-colors"></i>
+                            <input type="email" class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium text-fpso-dark placeholder-slate-400" placeholder="student@university.ac.tz" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative group">
+                            <label class="block text-fpso-dark font-bold  uppercase tracking-widest mb-2 pl-1">Create Password</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-fpso-green transition-colors"></i>
+                                <input type="password" class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium text-fpso-dark placeholder-slate-400" placeholder="••••••••" required>
+                            </div>
+                        </div>
+
+                        <div class="relative group">
+                            <label class="block text-fpso-dark font-bold uppercase tracking-widest mb-2 pl-1">Confirm Password</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-fpso-green transition-colors"></i>
+                                <input type="password" class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-fpso-green focus:bg-white focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium text-fpso-dark placeholder-slate-400" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start pt-2">
+                        <div class="flex items-center h-5">
+                            <input type="checkbox" class="w-4 h-4 border border-slate-300 rounded bg-slate-50 focus:ring-2 focus:ring-fpso-green accent-fpso-green cursor-pointer" required>
+                        </div>
+                        <label class="ml-3 text-xs font-medium text-slate-500 cursor-pointer">
+                            I agree to the <a href="#" class="text-fpso-dark font-bold hover:text-fpso-green transition-colors hover:underline">FPSSA Terms of Service</a> and <a href="#" class="text-fpso-dark font-bold hover:text-fpso-green transition-colors hover:underline">Privacy Policy</a>.
+                        </label>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-fpso-dark text-white font-black text-xs uppercase tracking-[0.2em] py-4 rounded-xl hover:bg-fpso-green shadow-[0_10px_20px_rgba(5,63,129,0.2)] hover:shadow-[0_10px_30px_rgba(44,134,11,0.3)] transition-all duration-300 transform hover:-translate-y-1 flex justify-center items-center gap-3">
+                            Create Account <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-center text-sm text-slate-500 font-medium mt-6">
+                        Already have an account? 
+                        <a href="login.html" class="font-black text-fpso-dark hover:text-fpso-green transition-colors underline decoration-2 underline-offset-4">Log In</a>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="animation.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+/* Import Montserrat Font */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap");
+
+/* Apply font globally */
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #f8fafc; /* A very soft, clean background */
+  margin: 0;
+  padding: 0;
+}
+
+/* 2060-style sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f3f4f6; /* fpso-utility */
+}
+::-webkit-scrollbar-thumb {
+  background: #053f81; /* fpso-dark */
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c860b; /* fpso-green */
+}
+
+/*ANIMATION*/
+/* ========================================================
+   GLOBAL ANIMATION UTILITIES (Used by animation.js)
+======================================================== */
+
+/* 1. Base Starting State for ALL Animations */
+.reveal-on-scroll,
+.animate-fade-up,
+.animate-fade-in,
+.animate-scale,
+.animate-slide-left,
+.animate-slide-right,
+.stagger-item {
+  opacity: 0;
+  /* High-end cubic-bezier curve for smooth easing */
+  transition:
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform; /* Hardware acceleration */
+}
+
+/* 2. Specific Starting Positions */
+.reveal-on-scroll,
+.animate-fade-up {
+  transform: translateY(50px);
+}
+.animate-slide-left {
+  transform: translateX(50px);
+}
+.animate-slide-right {
+  transform: translateX(-50px);
+}
+.animate-scale {
+  transform: scale(0.9);
+}
+.animate-fade-in {
+  transform: translateY(0); /* Just fades, no movement */
+}
+
+/* 3. The Active "Visible" State (Applied by JS) */
+.is-visible {
+  opacity: 1 !important;
+  transform: translate(0, 0) scale(1) !important;
+}
+
+/* 4. Global Delay Classes (For staggering overlapping elements manually) */
+.delay-100 {
+  transition-delay: 100ms;
+}
+.delay-200 {
+  transition-delay: 200ms;
+}
+.delay-300 {
+  transition-delay: 300ms;
+}
+.delay-400 {
+  transition-delay: 400ms;
+}
+.delay-500 {
+  transition-delay: 500ms;
+}
+
+/*HOME HERO SECTION*/
+
+/* 1. Initial State for Elements that Reveal on Scroll */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+}
+
+/* 2. Active State triggered by JavaScript */
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3. Hero Initial Load Animation */
+.fade-in-up {
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 4. Delays for staggered loading */
+.delay-100 {
+  animation-delay: 100ms;
+  transition-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+  transition-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+  transition-delay: 300ms;
+}
+
+/* 5. Infinite Gallery Scroll */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  } /* Scrolls exactly half the width to loop perfectly */
+}
+
+.animate-scroll {
+  animation: scroll 25s linear infinite; /* Adjust '25s' to make it faster or slower */
+}
+
+.hover\:pause-animation:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll Reveal Initial State */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Justify text for professional look on mobile */
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Hide scrollbars for slider tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========================================================
+   MOBILE HORIZONTAL SCROLL CONTAINERS
+======================================================== */
+
+.mobile-scroll-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  scroll-behavior: smooth;
+}
+
+.mobile-scroll-item {
+  flex: 0 0 90%;
+  min-width: 280px;
+  scroll-snap-align: start;
+}
+
+.scroll-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #053f81;
+  background: white;
+  color: #053f81;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.scroll-button:hover {
+  background: #053f81;
+  color: white;
+  transform: scale(1.1);
+}
+
+.scroll-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: scale(1);
+}
+
+@media (min-width: 768px) {
+  .mobile-scroll-container {
+    display: none;
+  }
+}

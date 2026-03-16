@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPSSA - Member Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="ss.css">
+    <style>
+        .modal-enter { animation: modal-in 0.3s ease-out forwards; }
+        @keyframes modal-in {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* Custom scrollbar for sidebar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .glass { backdrop-filter: blur(4px); }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans text-slate-800 h-screen overflow-hidden flex flex-col">
+
+    <header class="h-20 bg-white shadow-md z-50 shrink-0 relative">
+        <div class="container mx-auto px-4 h-full flex justify-between md:justify-center items-center">
+            
+            <div class="md:hidden flex items-center">
+                <img src="IMG/FPSSA LOGO 1.png" alt="FPSSA Logo" class="h-10 object-contain">
+            </div>
+
+            <button onclick="toggleSidebar()" class="md:hidden text-2xl text-slate-700 p-2 hover:bg-gray-100 rounded-full transition">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="hidden md:flex items-center gap-6">
+                <img src="IMG/Coat_of_arms_of_Tanzania.svg.png" alt="Coat of Arms" class="h-12 object-contain">
+                <div class="text-center">
+                    <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">The United Republic of Tanzania</h2>
+                    <h1 class="text-sm font-extrabold text-slate-900 leading-tight">Federation of Procurement and Supplies<br>Student Association</h1>
+                </div>
+                <img src="IMG/FPSSA LOGO 1.png" alt="FPSSA Logo" class="h-12 object-contain">
+            </div>
+
+            <div class="hidden md:flex absolute right-4 items-center gap-3">
+                <div class="text-right">
+                    <p class="text-xs font-bold text-slate-900">Victor Lekule</p>
+                    <p class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-full inline-block">Active</p>
+                </div>
+                <img src="IMG/2024(3).jpg" class="w-10 h-10 rounded-full border-2 border-emerald-500 object-cover shadow-sm">
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden relative w-full"> 
+
+        <aside id="sidebar" class="absolute md:static top-0 left-0 w-64 bg-[#2c3e50] text-white h-full transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-40 flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center p-4 border-b border-gray-600 md:hidden bg-[#2c3e50]">
+                <span class="text-sm font-bold uppercase text-gray-400">Menu</span>
+                <button onclick="toggleSidebar()" class="text-white text-2xl hover:text-red-400 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 flex-1 overflow-y-auto">
+                <nav class="space-y-2 mt-2">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-gauge-high w-5 text-center"></i> Dashboard
+                    </button>
+                    <button onclick="switchTab('registration')" id="nav-registration" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-id-card w-5 text-center"></i> Registration
+                    </button>
+                    <button onclick="switchTab('events')" id="nav-events" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-calendar-check w-5 text-center"></i> Events
+                    </button>
+                    <button onclick="switchTab('jobs')" id="nav-jobs" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-briefcase w-5 text-center"></i> Jobs
+                    </button>
+                    <button onclick="switchTab('certificates')" id="nav-certificates" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-certificate w-5 text-center"></i> Certificates
+                    </button>
+                    <button onclick="switchTab('payments')" id="nav-payments" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-credit-card w-5 text-center"></i> Payments
+                    </button>
+                    <button onclick="switchTab('training')" id="nav-training" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-laptop-file w-5 text-center"></i> NeST Training
+                    </button>
+                    <button onclick="switchTab('classes')" id="nav-classes" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-left">
+                        <i class="fa-solid fa-chalkboard-user w-5 text-center"></i> Classes
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-gray-600 bg-[#2c3e50]">
+                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-all font-bold text-sm shadow-md">
+                    <i class="fa-solid fa-power-off"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="absolute inset-0 bg-black/50 z-30 hidden md:hidden glass"></div>
+
+        <main class="flex-1 bg-[#f4f6f9] h-full overflow-y-auto w-full relative">
+            <div class="p-6 md:p-8 pb-24 max-w-7xl mx-auto">
+
+                <div id="view-dashboard" class="view-section animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Overview</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-sky-500 text-white p-5 rounded-xl shadow-lg relative overflow-hidden">
+                            <h3 class="text-2xl font-bold relative z-10">10,000 TZS</h3>
+                            <p class="text-xs uppercase opacity-80 mt-1 relative z-10">Unpaid Fees</p>
+                            <i class="fa-solid fa-wallet absolute -bottom-4 -right-4 text-white/20 text-6xl"></i>
+                        </div>
+                        <div class="bg-cyan-500 text-white p-5 rounded-xl shadow-lg relative overflow-hidden">
+                            <h3 class="text-2xl font-bold relative z-10">3</h3>
+                            <p class="text-xs uppercase opacity-80 mt-1 relative z-10">Seminars</p>
+                            <i class="fa-solid fa-chalkboard-user absolute -bottom-4 -right-4 text-white/20 text-6xl"></i>
+                        </div>
+                         <div class="bg-amber-400 text-white p-5 rounded-xl shadow-lg relative overflow-hidden">
+                            <h3 class="text-2xl font-bold relative z-10">2</h3>
+                            <p class="text-xs uppercase opacity-80 mt-1 relative z-10">Jobs Applied</p>
+                            <i class="fa-solid fa-briefcase absolute -bottom-4 -right-4 text-white/20 text-6xl"></i>
+                        </div>
+                        <div class="bg-rose-500 text-white p-5 rounded-xl shadow-lg relative overflow-hidden">
+                            <h3 class="text-2xl font-bold relative z-10">Active</h3>
+                            <p class="text-xs uppercase opacity-80 mt-1 relative z-10">Status</p>
+                            <i class="fa-solid fa-user-check absolute -bottom-4 -right-4 text-white/20 text-6xl"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                        <div class="flex justify-between items-center border-b pb-4 mb-4">
+                            <h3 class="text-lg font-bold text-gray-700">Member Profile</h3>
+                            <button onclick="switchTab('registration')" class="text-blue-600 text-xs font-bold hover:underline">Edit Profile</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-xs font-bold text-gray-400 uppercase">Full Name</p>
+                                    <p class="font-bold text-slate-800 text-lg">Victor Lekule</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-xs font-bold text-gray-400 uppercase">Registration No.</p>
+                                        <p class="font-bold text-slate-800">MZA/BPLM/22/107505</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-gray-400 uppercase">Institution</p>
+                                        <p class="font-bold text-slate-800">TIA MWANZA</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4 grid grid-cols-2 gap-4 border border-gray-100">
+                                <div class="text-center p-2 bg-white rounded shadow-sm">
+                                    <i class="fa-solid fa-chalkboard-user text-cyan-500 mb-1"></i>
+                                    <p class="text-[10px] text-gray-500 uppercase font-bold">Seminars Attended</p>
+                                    <p class="text-xl font-bold text-slate-800">3</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded shadow-sm">
+                                    <i class="fa-solid fa-file-invoice-dollar text-red-500 mb-1"></i>
+                                    <p class="text-[10px] text-gray-500 uppercase font-bold">Payment Status</p>
+                                    <p class="text-sm font-bold text-red-600 bg-red-50 inline-block px-2 rounded mt-1">Pending</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded shadow-sm">
+                                    <i class="fa-solid fa-briefcase text-blue-500 mb-1"></i>
+                                    <p class="text-[10px] text-gray-500 uppercase font-bold">Jobs Applied</p>
+                                    <p class="text-xl font-bold text-slate-800">2</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded shadow-sm">
+                                    <i class="fa-solid fa-award text-amber-500 mb-1"></i>
+                                    <p class="text-[10px] text-gray-500 uppercase font-bold">Certificates</p>
+                                    <p class="text-xl font-bold text-slate-800">1</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-registration" class="view-section hidden animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Student Registration</h2>
+                    
+                    <form>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            
+                            <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-gray-200 h-fit">
+                                <h3 class="text-lg font-bold text-gray-700 mb-6 pb-2 border-b flex items-center">
+                                    <i class="fa-solid fa-user text-blue-500 mr-2"></i> Personal Details
+                                </h3>
+
+                                <div class="mb-6 text-center">
+                                    <label class="block text-xs font-bold text-gray-500 uppercase mb-3">Passport Size Photo</label>
+                                    <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50 transition relative overflow-hidden group">
+                                        <i class="fa-solid fa-camera text-gray-400 text-2xl mb-1 group-hover:scale-110 transition"></i>
+                                        <span class="text-[10px] text-gray-500">Upload</span>
+                                        <input type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                                    </div>
+                                    <p class="text-[10px] text-gray-400 mt-2">Max 2MB (JPG/PNG)</p>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">First Name</label>
+                                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm" placeholder="First Name">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Last Name</label>
+                                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm" placeholder="Last Name">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Email</label>
+                                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm" placeholder="Email Address">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Phone</label>
+                                        <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm" placeholder="+255...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200 h-fit">
+                                <h3 class="text-lg font-bold text-gray-700 mb-6 pb-2 border-b flex items-center">
+                                    <i class="fa-solid fa-graduation-cap text-blue-500 mr-2"></i> Academic Details
+                                </h3>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Reg Number</label>
+                                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g. MZA/BPLM/22/...">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Campus</label>
+                                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                                            <option>Select Campus</option>
+                                            <option>TIA Mwanza</option>
+                                            <option>TIA Dar es Salaam</option>
+                                        </select>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Course / Program</label>
+                                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g. Bachelor in Procurement">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Current Year</label>
+                                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                                            <option>Year 1</option>
+                                            <option>Year 2</option>
+                                            <option>Year 3</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Upload Student ID (PDF/Image)</label>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:bg-gray-50 transition cursor-pointer">
+                                        <i class="fa-solid fa-id-card text-2xl text-gray-400 mb-2"></i>
+                                        <p class="text-sm text-gray-500">Drag & drop or click to upload</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end pt-4 border-t border-gray-100">
+                                    <button type="submit" class="px-8 py-2.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 hover:shadow-lg transition transform hover:-translate-y-0.5">
+                                        Save & Update Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="view-events" class="view-section hidden animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Upcoming Events</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition border border-gray-200">
+                            <div class="h-2 bg-blue-600"></div>
+                            <div class="p-6">
+                                <span class="bg-blue-50 text-blue-700 text-xs font-bold px-2 py-1 rounded uppercase">Conference</span>
+                                <h3 class="font-bold text-lg text-slate-900 mt-2">PSPTB Annual 2025</h3>
+                                <p class="text-sm text-gray-500 mb-4 mt-1">Arusha International Center</p>
+                                <button onclick="openEventModal('PSPTB Annual 2025')" class="w-full py-2 bg-slate-800 text-white text-sm font-bold rounded-lg hover:bg-slate-700">Register Now</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition border border-gray-200">
+                            <div class="h-2 bg-amber-500"></div>
+                            <div class="p-6">
+                                <span class="bg-amber-50 text-amber-700 text-xs font-bold px-2 py-1 rounded uppercase">Summit</span>
+                                <h3 class="font-bold text-lg text-slate-900 mt-2">FPSSA Summit</h3>
+                                <p class="text-sm text-gray-500 mb-4 mt-1">Dodoma Region</p>
+                                <button onclick="openEventModal('FPSSA Summit')" class="w-full py-2 bg-slate-800 text-white text-sm font-bold rounded-lg hover:bg-slate-700">View & Register</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-jobs" class="view-section hidden animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Available Opportunities</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded uppercase">Internship</span>
+                                    <h3 class="font-bold text-lg text-slate-900 mt-2">Graduate Procurement Intern</h3>
+                                    <p class="text-sm font-semibold text-gray-500">Global Logistics Corp</p>
+                                </div>
+                                <div class="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                <span class="text-xs text-gray-400">Posted 2 days ago</span>
+                                <button onclick="openJobModal('Graduate Procurement Intern')" class="px-4 py-2 bg-slate-800 text-white text-sm font-bold rounded-lg hover:bg-slate-700 transition">Apply Now</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded uppercase">Entry Level</span>
+                                    <h3 class="font-bold text-lg text-slate-900 mt-2">Assistant Supply Officer</h3>
+                                    <p class="text-sm font-semibold text-gray-500">Public Sector Agency</p>
+                                </div>
+                                <div class="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400">
+                                    <i class="fa-solid fa-landmark"></i>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                <span class="text-xs text-gray-400">Posted 5 days ago</span>
+                                <button onclick="openJobModal('Assistant Supply Officer')" class="px-4 py-2 bg-slate-800 text-white text-sm font-bold rounded-lg hover:bg-slate-700 transition">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-certificates" class="view-section hidden animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">My Certificates</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 text-center hover:shadow-md transition">
+                            <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-file-pdf text-red-500 text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800">AI in Procurement</h4>
+                            <p class="text-xs text-gray-400 mb-4">Issued: Oct 2025</p>
+                            <button class="text-blue-600 text-sm font-bold hover:underline">Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-payments" class="view-section hidden animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Payments</h2>
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+                                <tr>
+                                    <th class="px-6 py-3">Description</th>
+                                    <th class="px-6 py-3">Amount</th>
+                                    <th class="px-6 py-3">Status</th>
+                                    <th class="px-6 py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium">Annual Membership Renewal</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">10,000 TZS</td>
+                                    <td class="px-6 py-4"><span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">Unpaid</span></td>
+                                    <td class="px-6 py-4">
+                                        <button onclick="openPaymentModal('Annual Membership Renewal', '10,000')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold hover:bg-blue-700">Pay Now</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="view-training" class="view-section hidden animate-fade-in">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">NeST System Training</h2>
+                            <p class="text-sm text-gray-500">Video tutorials for the National e-Procurement System</p>
+                        </div>
+                        <button class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-emerald-700">
+                            <i class="fa-solid fa-download mr-1"></i> User Manual
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition group">
+                            <div class="relative h-40 bg-slate-800 flex items-center justify-center cursor-pointer overflow-hidden" 
+                                onclick="openVideoModal('How to Register as a Supplier', 'https://www.youtube.com/embed/xX6kOxZWc0M?autoplay=1')">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition z-10"></div>
+                                <img src="https://img.youtube.com/vi/xX6kOxZWc0M/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Thumbnail">
+                                <i class="fa-solid fa-circle-play text-5xl text-white z-20 shadow-xl group-hover:scale-110 transition"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 rounded z-20">05:20</span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Registration</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 leading-tight mb-2">How to Register as a Supplier</h3>
+                                <p class="text-xs text-gray-500 mb-4">Step-by-step guide on creating a supplier account, uploading documents, and verification.</p>
+                                <a href="https://youtu.be/xX6kOxZWc0M" target="_blank" class="block w-full text-center py-2 border border-slate-200 text-slate-700 text-sm font-bold rounded hover:bg-slate-50 transition">Watch Tutorial</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition group">
+                            <div class="relative h-40 bg-slate-800 flex items-center justify-center cursor-pointer overflow-hidden" 
+                                onclick="openVideoModal('Register as Organization (PE)', 'https://www.youtube.com/embed/4bGw7sySgGg?autoplay=1')">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition z-10"></div>
+                                <img src="https://img.youtube.com/vi/4bGw7sySgGg/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Thumbnail">
+                                <i class="fa-solid fa-circle-play text-5xl text-white z-20 shadow-xl group-hover:scale-110 transition"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 rounded z-20">08:15</span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Admin</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 leading-tight mb-2">Register as Organization (PE)</h3>
+                                <p class="text-xs text-gray-500 mb-4">For Procuring Entities: Setting up the organization profile and assigning user roles.</p>
+                                <a href="https://youtu.be/4bGw7sySgGg" target="_blank" class="block w-full text-center py-2 border border-slate-200 text-slate-700 text-sm font-bold rounded hover:bg-slate-50 transition">Watch Tutorial</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition group">
+                            <div class="relative h-40 bg-slate-800 flex items-center justify-center cursor-pointer overflow-hidden" 
+                                onclick="openVideoModal('How to Find Advertised Tenders', 'https://www.youtube.com/embed/sE0q1eGQhTw?autoplay=1')">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition z-10"></div>
+                                <img src="https://img.youtube.com/vi/sE0q1eGQhTw/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Thumbnail">
+                                <i class="fa-solid fa-circle-play text-5xl text-white z-20 shadow-xl group-hover:scale-110 transition"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 rounded z-20">03:45</span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Bidding</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 leading-tight mb-2">How to Look for Tenders</h3>
+                                <p class="text-xs text-gray-500 mb-4">Learn to use search filters, categories, and notifications to find relevant opportunities.</p>
+                                <a href="https://youtu.be/sE0q1eGQhTw" target="_blank" class="block w-full text-center py-2 border border-slate-200 text-slate-700 text-sm font-bold rounded hover:bg-slate-50 transition">Watch Tutorial</a>
+                            </div>
+                        </div>
+
+                         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition group">
+                            <div class="relative h-40 bg-slate-800 flex items-center justify-center cursor-pointer overflow-hidden" 
+                                onclick="openVideoModal('How to Advertise a Tender', 'https://www.youtube.com/embed/nGkdgN4X-QI?autoplay=1')">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition z-10"></div>
+                                <img src="https://img.youtube.com/vi/nGkdgN4X-QI/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Thumbnail">
+                                <i class="fa-solid fa-circle-play text-5xl text-white z-20 shadow-xl group-hover:scale-110 transition"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 rounded z-20">06:30</span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Procurement</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 leading-tight mb-2">How to Advertise a Tender</h3>
+                                <p class="text-xs text-gray-500 mb-4">Creating a tender notice, uploading documents, and publishing to the public portal.</p>
+                                <a href="https://youtu.be/nGkdgN4X-QI" target="_blank" class="block w-full text-center py-2 border border-slate-200 text-slate-700 text-sm font-bold rounded hover:bg-slate-50 transition">Watch Tutorial</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition group">
+                            <div class="relative h-40 bg-slate-800 flex items-center justify-center cursor-pointer overflow-hidden" 
+                                onclick="openVideoModal('How to Open a Tender', 'https://www.youtube.com/embed/kKP_R1Xlcok?autoplay=1')">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition z-10"></div>
+                                <img src="https://img.youtube.com/vi/kKP_R1Xlcok/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Thumbnail">
+                                <i class="fa-solid fa-circle-play text-5xl text-white z-20 shadow-xl group-hover:scale-110 transition"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 rounded z-20">04:10</span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Procurement</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 leading-tight mb-2">How to Open a Tender</h3>
+                                <p class="text-xs text-gray-500 mb-4">Procedures for the tender opening ceremony, decrypting bids, and generating opening reports.</p>
+                                <a href="https://youtu.be/kKP_R1Xlcok" target="_blank" class="block w-full text-center py-2 border border-slate-200 text-slate-700 text-sm font-bold rounded hover:bg-slate-50 transition">Watch Tutorial</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition group">
+                            <div class="relative h-40 bg-slate-800 flex items-center justify-center cursor-pointer overflow-hidden" 
+                                onclick="openVideoModal('How to Evaluate a Tender', 'https://www.youtube.com/embed/kKP_R1Xlcok?start=600&autoplay=1')">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition z-10"></div>
+                                <img src="https://img.youtube.com/vi/kKP_R1Xlcok/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Thumbnail">
+                                <i class="fa-solid fa-circle-play text-5xl text-white z-20 shadow-xl group-hover:scale-110 transition"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 rounded z-20">12:45</span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Procurement</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 leading-tight mb-2">How to Evaluate a Tender</h3>
+                                <p class="text-xs text-gray-500 mb-4">Conducting technical and financial evaluations, scoring, and approval workflows.</p>
+                                <a href="https://youtu.be/kKP_R1Xlcok?t=600" target="_blank" class="block w-full text-center py-2 border border-slate-200 text-slate-700 text-sm font-bold rounded hover:bg-slate-50 transition">Watch Tutorial</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="view-classes" class="view-section hidden animate-fade-in">
+                    <div class="flex justify-between items-center mb-2">
+                        <h2 class="text-2xl font-bold text-gray-800">Professional Classes</h2>
+                        <span class="text-sm text-gray-500">Upgrade your skills with premium courses</span>
+                    </div>
+                    <div class="text-center py-4 bg-blue-50 rounded-lg mb-8 border border-blue-100">
+                        <p class="text-slate-600 font-medium">Jifunze na upate ujuzi kupitia kozi bora zaidi mtandaoni kwa kiswahili na kiingereza</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer" onclick="openCourseModal(1)">
+                            <div class="relative h-48 overflow-hidden bg-gray-200">
+                                <div class="absolute top-4 left-4 z-10">
+                                    <span class="bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">All Levels</span>
+                                </div>
+                                <img src="https://placehold.co/600x400/2563eb/ffffff?text=NeST+System" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="NeST Course">
+                                <div class="absolute top-4 right-4">
+                                    <i class="fa-regular fa-bookmark text-white text-lg drop-shadow-md"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex text-amber-400 text-xs mb-3">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                                
+                                <h3 class="text-lg font-bold text-slate-800 mb-3 leading-snug">Mastering NeST: E-Procurement from Beginner to Pro</h3>
+                                
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-8 h-8 rounded-full bg-gray-200 overflow-hidden">
+                                        <img src="https://placehold.co/100x100/333/fff?text=IP" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="text-xs">
+                                        <p class="text-gray-400">By <span class="text-slate-700 font-bold">Inst. Procure</span></p>
+                                        <p class="text-gray-400 truncate w-32">In Procurement, Tech</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <div>
+                                        <span class="text-xs text-gray-400 line-through mr-1">Sh 150,000</span>
+                                        <span class="text-lg font-bold text-slate-900">Sh 80,000</span>
+                                    </div>
+                                    <button class="flex items-center gap-2 text-blue-600 border border-blue-600 px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-blue-600 hover:text-white transition">
+                                        <i class="fa-solid fa-cart-shopping"></i> Enroll
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer" onclick="openCourseModal(2)">
+                            <div class="relative h-48 overflow-hidden bg-gray-200">
+                                <div class="absolute top-4 left-4 z-10">
+                                    <span class="bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">Intermediate</span>
+                                </div>
+                                <img src="https://placehold.co/600x400/e11d48/ffffff?text=Inventory+Mgt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Inventory Course">
+                                <div class="absolute top-4 right-4">
+                                    <i class="fa-regular fa-bookmark text-white text-lg drop-shadow-md"></i>
+                                </div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex text-amber-400 text-xs mb-3">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-3 leading-snug">Warehouse & Inventory Management Strategies</h3>
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-8 h-8 rounded-full bg-gray-200 overflow-hidden">
+                                        <img src="https://placehold.co/100x100/333/fff?text=SC" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="text-xs">
+                                        <p class="text-gray-400">By <span class="text-slate-700 font-bold">SupplyChain Pro</span></p>
+                                        <p class="text-gray-400 truncate w-32">In Logistics, Stores</p>
+                                    </div>
+                                </div>
+                                <div class="mt-auto flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <div>
+                                        <span class="text-xs text-gray-400 line-through mr-1">Sh 100,000</span>
+                                        <span class="text-lg font-bold text-slate-900">Sh 65,000</span>
+                                    </div>
+                                    <button class="flex items-center gap-2 text-blue-600 border border-blue-600 px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-blue-600 hover:text-white transition">
+                                        <i class="fa-solid fa-cart-shopping"></i> Enroll
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer" onclick="openCourseModal(3)">
+                            <div class="relative h-48 overflow-hidden bg-gray-200">
+                                <div class="absolute top-4 left-4 z-10">
+                                    <span class="bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">Expert</span>
+                                </div>
+                                <img src="https://placehold.co/600x400/059669/ffffff?text=Procurement+Law" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Procurement Course">
+                                <div class="absolute top-4 right-4">
+                                    <i class="fa-regular fa-bookmark text-white text-lg drop-shadow-md"></i>
+                                </div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex text-amber-400 text-xs mb-3">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-3 leading-snug">Public Procurement Act & Compliance 2026</h3>
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-8 h-8 rounded-full bg-gray-200 overflow-hidden">
+                                        <img src="https://placehold.co/100x100/333/fff?text=LG" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="text-xs">
+                                        <p class="text-gray-400">By <span class="text-slate-700 font-bold">Legal Experts TZ</span></p>
+                                        <p class="text-gray-400 truncate w-32">In Law, Compliance</p>
+                                    </div>
+                                </div>
+                                <div class="mt-auto flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <div>
+                                        <span class="text-xs text-gray-400 line-through mr-1">Sh 200,000</span>
+                                        <span class="text-lg font-bold text-slate-900">Sh 120,000</span>
+                                    </div>
+                                    <button class="flex items-center gap-2 text-blue-600 border border-blue-600 px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-blue-600 hover:text-white transition">
+                                        <i class="fa-solid fa-cart-shopping"></i> Enroll
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="bg-white border-t border-gray-200 py-6 text-center mt-auto">
+                <p class="text-xs text-gray-500">&copy; 2026 FPSSA Tanzania. Powered by e-Government Authority.</p>
+            </footer>
+        </main>
+    </div>
+
+    <div id="eventModal" class="hidden fixed inset-0 z-[60] overflow-y-auto">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-75" onclick="closeModal('eventModal')"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative bg-white rounded-lg shadow-xl w-full max-w-lg modal-enter p-6">
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h3 class="text-lg font-bold">Event Registration</h3>
+                    <button onclick="closeModal('eventModal')"><i class="fa-solid fa-xmark text-gray-500 hover:text-red-500"></i></button>
+                </div>
+                <form>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Event</label>
+                        <input type="text" id="eventInputName" readonly class="mt-1 w-full rounded border-gray-300 bg-gray-100 px-3 py-2 text-gray-500 font-bold">
+                    </div>
+                    <div class="flex justify-end mt-6">
+                        <button type="button" onclick="closeModal('eventModal'); alert('Registered!')" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700">Confirm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="jobModal" class="hidden fixed inset-0 z-[60] overflow-y-auto">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-75" onclick="closeModal('jobModal')"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative bg-white rounded-lg shadow-xl w-full max-w-xl modal-enter p-6">
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h3 class="text-lg font-bold">Job Application</h3>
+                    <button onclick="closeModal('jobModal')"><i class="fa-solid fa-xmark text-gray-500 hover:text-red-500"></i></button>
+                </div>
+                <form>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Position</label>
+                        <input type="text" id="jobInputTitle" readonly class="mt-1 w-full rounded border-gray-300 bg-gray-100 px-3 py-2 text-gray-500 font-bold">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Upload CV (PDF)</label>
+                        <div class="mt-1 border-2 border-dashed border-gray-300 rounded p-6 text-center cursor-pointer hover:bg-gray-50">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-gray-400"></i>
+                            <p class="text-xs text-gray-500 mt-1">Click to upload CV</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-6">
+                        <button type="button" onclick="closeModal('jobModal'); alert('Application Sent!')" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="hidden fixed inset-0 z-[60] overflow-y-auto">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" onclick="closeModal('paymentModal')"></div>
+        
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-md modal-enter overflow-hidden">
+                
+                <div class="bg-slate-900 px-6 py-4 flex justify-between items-center">
+                    <div class="text-white">
+                        <h3 class="font-bold text-lg">Complete Payment</h3>
+                        <p class="text-xs text-gray-400">Secure Transaction</p>
+                    </div>
+                    <button onclick="closeModal('paymentModal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+
+                <div class="p-6">
+                    <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-6 flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase font-bold">Item</p>
+                            <p id="payItemName" class="font-bold text-slate-800">Membership</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-500 uppercase font-bold">Amount</p>
+                            <p class="font-bold text-blue-600 text-lg"><span id="payAmount">10,000</span> TZS</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 mb-6 bg-gray-100 p-1 rounded-lg">
+                        <button onclick="togglePaymentMethod('mobile')" id="btn-mobile" class="flex-1 py-2 text-sm font-bold rounded-md bg-white shadow-sm text-slate-800 transition">Mobile Money</button>
+                        <button onclick="togglePaymentMethod('card')" id="btn-card" class="flex-1 py-2 text-sm font-bold rounded-md text-gray-500 hover:bg-gray-200 transition">Bank Card</button>
+                    </div>
+
+                    <div id="form-mobile">
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Select Network</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <div class="border rounded p-2 text-center cursor-pointer hover:border-red-500 hover:bg-red-50 transition"><p class="text-[10px] font-bold">M-Pesa</p></div>
+                                <div class="border rounded p-2 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition"><p class="text-[10px] font-bold">Tigo</p></div>
+                                <div class="border rounded p-2 text-center cursor-pointer hover:border-red-600 hover:bg-red-50 transition"><p class="text-[10px] font-bold">Airtel</p></div>
+                                <div class="border rounded p-2 text-center cursor-pointer hover:border-orange-500 hover:bg-orange-50 transition"><p class="text-[10px] font-bold">Halo</p></div>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Phone Number</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-gray-500 text-sm font-bold">+255</span>
+                                <input type="tel" class="w-full pl-12 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none font-bold text-slate-700" placeholder="712 345 678">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="form-card" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Card Number</label>
+                            <div class="relative">
+                                <i class="fa-regular fa-credit-card absolute left-3 top-3 text-gray-400"></i>
+                                <input type="text" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="0000 0000 0000 0000">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Expiry Date</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="MM/YY">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 uppercase mb-2">CVV</label>
+                                <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="closeModal('paymentModal'); alert('Payment Processing...')" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg shadow-md transition transform hover:-translate-y-0.5">
+                        Confirm Payment <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="courseModal" class="hidden fixed inset-0 z-[70] overflow-y-auto">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" onclick="closeModal('courseModal')"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-6xl modal-enter overflow-hidden flex flex-col h-[90vh]">
+                
+                <div class="flex justify-between items-center px-6 py-4 border-b">
+                    <h3 class="font-bold text-lg text-gray-800" id="courseDetailTitle">Course Details</h3>
+                    <button onclick="closeModal('courseModal')" class="text-gray-400 hover:text-red-500 text-2xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto bg-gray-50">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 md:p-8">
+                        
+                        <div class="lg:col-span-2 space-y-8">
+                            
+                            <div class="bg-black rounded-xl overflow-hidden aspect-video relative shadow-lg group">
+                                <iframe id="courseDetailVideo" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <h4 class="font-bold text-xl text-slate-900 mb-4">About Course</h4>
+                                <p id="courseDetailDesc" class="text-gray-600 leading-relaxed text-sm"></p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <h4 class="font-bold text-xl text-slate-900 mb-4">What you'll learn?</h4>
+                                <ul id="courseDetailLearn" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600"></ul>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <h4 class="font-bold text-xl text-slate-900 mb-4">Course Content</h4>
+                                <div class="space-y-2">
+                                    <div class="border rounded-lg p-3 flex justify-between items-center bg-gray-50 cursor-pointer hover:bg-gray-100">
+                                        <div class="flex items-center gap-3">
+                                            <i class="fa-solid fa-circle-chevron-down text-blue-500"></i>
+                                            <span class="font-bold text-sm text-slate-700">1. Introduction to Module</span>
+                                        </div>
+                                        <span class="text-xs text-gray-400">15:00</span>
+                                    </div>
+                                    <div class="border rounded-lg p-3 flex justify-between items-center bg-white cursor-pointer hover:bg-gray-50">
+                                        <div class="flex items-center gap-3">
+                                            <i class="fa-regular fa-circle-play text-gray-400"></i>
+                                            <span class="font-medium text-sm text-gray-600">2. Key Concepts & Definitions</span>
+                                        </div>
+                                        <span class="text-xs text-gray-400">45:00</span>
+                                    </div>
+                                     <div class="border rounded-lg p-3 flex justify-between items-center bg-white cursor-pointer hover:bg-gray-50">
+                                        <div class="flex items-center gap-3">
+                                            <i class="fa-solid fa-lock text-gray-300"></i>
+                                            <span class="font-medium text-sm text-gray-600">3. Practical Application</span>
+                                        </div>
+                                        <span class="text-xs text-gray-400">1:20:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-1">
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-lg sticky top-6">
+                                <div class="mb-6">
+                                    <p class="text-sm text-gray-400 line-through mb-1" id="courseDetailOldPrice">Sh 000</p>
+                                    <h2 class="text-3xl font-extrabold text-slate-900" id="courseDetailPrice">Sh 000</h2>
+                                </div>
+
+                                <button class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-md mb-6 flex justify-center items-center gap-2">
+                                    Enroll Now <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+
+                                <div class="space-y-4 mb-6 pb-6 border-b border-gray-100">
+                                    <div class="flex items-center gap-3 text-sm text-gray-600">
+                                        <i class="fa-solid fa-users text-gray-400 w-5"></i> <span id="courseDetailAudience">All Levels</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-sm text-gray-600">
+                                        <i class="fa-solid fa-clock text-gray-400 w-5"></i> <span>12 Hours Duration</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-sm text-gray-600">
+                                        <i class="fa-solid fa-certificate text-gray-400 w-5"></i> <span>Certificate of Completion</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <h5 class="font-bold text-slate-800 text-sm mb-3">Target Audience</h5>
+                                    <ul class="text-xs text-gray-500 list-disc pl-4 space-y-1" id="courseDetailAudienceList">
+                                        <li>Procurement Officers</li>
+                                        <li>Suppliers & Bidders</li>
+                                        <li>Store Managers</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold text-slate-800 text-sm mb-3">Tags</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-[10px] rounded border">Procurement</span>
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-[10px] rounded border">NeST</span>
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-[10px] rounded border">Logistics</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="videoModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeVideoModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 flex justify-between items-center border-b border-gray-200">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900" id="modalVideoTitle">
+                        Training Video
+                    </h3>
+                    <button type="button" class="text-gray-400 hover:text-gray-500 focus:outline-none" onclick="closeVideoModal()">
+                        <span class="sr-only">Close</span>
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="bg-black aspect-video w-full relative">
+                    <iframe id="modalVideoFrame" class="absolute inset-0 w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => view.classList.add('hidden'));
+
+            const selectedView = document.getElementById('view-' + tabId);
+            if(selectedView) selectedView.classList.remove('hidden');
+
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('bg-blue-600', 'text-white');
+                item.classList.add('text-gray-300');
+            });
+
+            const activeNav = document.getElementById('nav-' + tabId);
+            if(activeNav) {
+                activeNav.classList.remove('text-gray-300');
+                activeNav.classList.add('bg-blue-600', 'text-white');
+            }
+            if(window.innerWidth < 768) toggleSidebar();
+        }
+
+        function logout() {
+            alert("Logging out...");
+            window.location.href = "login.html"; 
+        }
+
+        // --- COURSES DATA & LOGIC ---
+        const courses = {
+            1: {
+                title: "Mastering NeST: E-Procurement from Beginner to Pro",
+                desc: "This comprehensive course covers the National e-Procurement System of Tanzania (NeST) in depth. Designed for both suppliers and procuring entities, you will learn how to navigate the dashboard, submit bids electronically, manage contracts, and ensure compliance with the latest public procurement regulations. Features live simulations of the NeST portal.",
+                videoUrl: "https://www.youtube.com/embed/xX6kOxZWc0M?autoplay=1",
+                learn: [
+                    "<li>How to register and verify your account on NeST</li>",
+                    "<li>Uploading legal documents and certifications</li>",
+                    "<li>Searching and applying for tenders effectively</li>",
+                    "<li>Understanding the e-Auction process</li>"
+                ],
+                price: "Sh 80,000",
+                oldPrice: "Sh 150,000",
+                audience: "Suppliers & Officers",
+                audienceList: "<li>Procurement Officers</li><li>Suppliers/Bidders</li><li>Government Officials</li>"
+            },
+            2: {
+                title: "Warehouse & Inventory Management Strategies",
+                desc: "Efficient store keeping is the backbone of any supply chain. This course teaches modern techniques for stock control, warehouse layout optimization, FIFO/LIFO methods, and loss prevention. Perfect for storekeepers looking to upgrade their skills.",
+                videoUrl: "https://www.youtube.com/embed/sE0q1eGQhTw?autoplay=1",
+                learn: [
+                    "<li>Stock taking and reconciliation techniques</li>",
+                    "<li>Warehouse safety and layout optimization</li>",
+                    "<li>Using digital tools for inventory tracking</li>",
+                    "<li>Reducing stock-outs and overstocking</li>"
+                ],
+                price: "Sh 65,000",
+                oldPrice: "Sh 100,000",
+                audience: "Storekeepers",
+                audienceList: "<li>Store Keepers</li><li>Logistics Managers</li><li>Inventory Clerks</li>"
+            },
+            3: {
+                title: "Public Procurement Act & Compliance 2026",
+                desc: "Stay ahead of legal risks with this specialized course on the Tanzania Public Procurement Act. Understand the legal frameworks, ethical considerations, and how to avoid common pitfalls during the tendering process. Essential for compliance officers.",
+                videoUrl: "https://www.youtube.com/embed/nGkdgN4X-QI?autoplay=1",
+                learn: [
+                    "<li>Deep dive into the Public Procurement Act</li>",
+                    "<li>Understanding evaluation criteria</li>",
+                    "<li>Dispute resolution and appeals</li>",
+                    "<li>Ethical standards in procurement</li>"
+                ],
+                price: "Sh 120,000",
+                oldPrice: "Sh 200,000",
+                audience: "Legal & Compliance",
+                audienceList: "<li>Legal Officers</li><li>Procurement Managers</li><li>Compliance Auditors</li>"
+            }
+        };
+
+        function openCourseModal(courseId) {
+            const course = courses[courseId];
+            if (!course) return;
+
+            document.getElementById('courseDetailTitle').innerText = course.title;
+            document.getElementById('courseDetailVideo').src = course.videoUrl;
+            document.getElementById('courseDetailDesc').innerText = course.desc;
+            document.getElementById('courseDetailLearn').innerHTML = course.learn.join('');
+            document.getElementById('courseDetailPrice').innerText = course.price;
+            document.getElementById('courseDetailOldPrice').innerText = course.oldPrice;
+            document.getElementById('courseDetailAudience').innerText = course.audience;
+            document.getElementById('courseDetailAudienceList').innerHTML = course.audienceList;
+
+            document.getElementById('courseModal').classList.remove('hidden');
+        }
+
+        // --- GENERIC MODAL LOGIC ---
+
+        function openEventModal(eventName) {
+            document.getElementById('eventInputName').value = eventName;
+            document.getElementById('eventModal').classList.remove('hidden');
+        }
+
+        function openJobModal(jobTitle) {
+            document.getElementById('jobInputTitle').value = jobTitle;
+            document.getElementById('jobModal').classList.remove('hidden');
+        }
+
+        function openPaymentModal(item, amount) {
+            document.getElementById('payItemName').innerText = item;
+            document.getElementById('payAmount').innerText = amount;
+            document.getElementById('paymentModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            if(modalId === 'courseModal'){
+                document.getElementById('courseDetailVideo').src = "";
+            }
+        }
+
+        function togglePaymentMethod(method) {
+            const btnMobile = document.getElementById('btn-mobile');
+            const btnCard = document.getElementById('btn-card');
+            const formMobile = document.getElementById('form-mobile');
+            const formCard = document.getElementById('form-card');
+
+            if (method === 'mobile') {
+                btnMobile.classList.add('bg-white', 'shadow-sm', 'text-slate-800');
+                btnMobile.classList.remove('text-gray-500', 'hover:bg-gray-200');
+                
+                btnCard.classList.remove('bg-white', 'shadow-sm', 'text-slate-800');
+                btnCard.classList.add('text-gray-500', 'hover:bg-gray-200');
+
+                formMobile.classList.remove('hidden');
+                formCard.classList.add('hidden');
+            } else {
+                btnCard.classList.add('bg-white', 'shadow-sm', 'text-slate-800');
+                btnCard.classList.remove('text-gray-500', 'hover:bg-gray-200');
+                
+                btnMobile.classList.remove('bg-white', 'shadow-sm', 'text-slate-800');
+                btnMobile.classList.add('text-gray-500', 'hover:bg-gray-200');
+
+                formCard.classList.remove('hidden');
+                formMobile.classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('dashboard'); 
+        });
+
+        // NeST VIDEO SIZE//
+        let isFullSize = false;
+
+        function toggleVideoSize() {
+            const container = document.getElementById('videoModalContainer');
+            const icon = document.getElementById('resizeIcon');
+            const text = document.getElementById('resizeText');
+
+            if (!isFullSize) {
+                container.classList.remove('max-w-4xl'); 
+                container.classList.add('max-w-[95%]', 'h-[90vh]'); 
+                
+                icon.classList.remove('fa-expand');
+                icon.classList.add('fa-compress');
+                text.innerText = "Exit Theater";
+                
+                isFullSize = true;
+            } else {
+                container.classList.remove('max-w-[95%]', 'h-[90vh]'); 
+                container.classList.add('max-w-4xl'); 
+                
+                icon.classList.remove('fa-compress');
+                icon.classList.add('fa-expand');
+                text.innerText = "Theater Mode";
+                
+                isFullSize = false;
+            }
+        }
+
+        function openVideoModal(title, videoUrl) {
+            const modal = document.getElementById('videoModal');
+            document.getElementById('modalVideoTitle').textContent = title;
+            document.getElementById('modalVideoFrame').src = videoUrl;
+            modal.classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const modalFrame = document.getElementById('modalVideoFrame');
+            modal.classList.add('hidden');
+            modalFrame.src = "";
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeVideoModal();
+                closeModal('courseModal');
+                closeModal('eventModal');
+                closeModal('jobModal');
+                closeModal('paymentModal');
+            }
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPSSA | Latest News & Updates</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Custom App-Like Scrollbar for the Reader */
+        .modal-scroll::-webkit-scrollbar { width: 6px; }
+        .modal-scroll::-webkit-scrollbar-track { background: #f8fafc; }
+        .modal-scroll::-webkit-scrollbar-thumb { background: #053f81; border-radius: 10px; }
+        
+        /* Ticker Animation */
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+    </style>
+</head>
+<body class="pt-[100px] lg:pt-[140px] text-gray-800 bg-[#f8fafc] overflow-x-hidden">
+
+    <div id="header-placeholder"></div>
+
+    <section class="relative pt-12 sm:pt-16 pb-16 sm:pb-20 lg:pt-32 lg:pb-32 bg-fpso-dark overflow-hidden\">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div class="absolute top-0 right-0 w-[400px] lg:w-[600px] h-[400px] lg:h-[600px] bg-fpso-green/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[300px] lg:w-[500px] h-[300px] lg:h-[500px] bg-fpso-yellow/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <span class="animate-fade-up inline-flex items-center gap-2 text-[10px] lg:text-xs font-black uppercase tracking-widest text-fpso-dark bg-fpso-yellow px-5 py-2 rounded-full mb-6 shadow-lg">
+                <i class="fa-solid fa-bolt"></i> Official Updates
+            </span>
+            <h1 class="animate-fade-up delay-100 text-3xl sm:text-4xl lg:text-7xl font-black text-white mb-6 tracking-tight leading-tight">
+                Latest from the World of <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-fpso-green to-emerald-400">
+                    Procurement
+                </span>
+            </h1>
+            <p class="animate-fade-up delay-200 text-gray-400 text-xs sm:text-base lg:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                Discover the newest trends, chapter achievements, upcoming events, and exclusive industry insights from across the FPSSA national network.
+            </p>
+        </div>
+    </section>
+
+    <div class="bg-fpso-green text-white py-2 overflow-hidden relative z-20 border-b border-fpso-dark/20 shadow-md">
+        <div class="container mx-auto flex items-center">
+            <div class="bg-fpso-dark text-fpso-yellow text-[10px] font-black uppercase px-4 py-1 rounded-sm z-10 whitespace-nowrap mr-4">
+                Breaking
+            </div>
+            <div class="overflow-hidden w-full relative">
+                <div class="animate-ticker text-xs font-bold tracking-wide">
+                    <span class="mx-4 text-white/50">•</span> Registration for the 2026 Annual Summit is now open! 
+                    <span class="mx-4 text-white/50">•</span> New guidelines released for PSPTB Student Members. 
+                    <span class="mx-4 text-white/50">•</span> CBE Chapter wins the 'Green Supply Chain' award.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-16 relative z-10">
+        <div class="container mx-auto px-6">
+            
+            <div class="animate-fade-up delay-300 max-w-4xl mx-auto mb-16 relative">
+                
+                <div class="relative group mb-6">
+                    <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 group-focus-within:text-fpso-green transition-colors text-lg"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="news-search" 
+                        placeholder="Search articles, keywords, or topics..." 
+                        class="w-full pl-14 pr-6 py-4 bg-white border border-gray-200 focus:border-fpso-green rounded-2xl shadow-xl text-fpso-dark placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-fpso-green/10 transition-all text-sm font-medium"
+                    >
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-3 lg:gap-4 max-w-4xl mx-auto" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all bg-fpso-dark text-white shadow-md col-span-1">All News</button>
+                    <button data-filter="technology" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all bg-white text-gray-500 hover:text-fpso-dark border border-gray-200 hover:border-fpso-dark col-span-1">Technology</button>
+                    <button data-filter="achievement" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all bg-white text-gray-500 hover:text-fpso-dark border border-gray-200 hover:border-fpso-dark col-span-1">Achievements</button>
+                    <button data-filter="partnership" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all bg-white text-gray-500 hover:text-fpso-dark border border-gray-200 hover:border-fpso-dark col-span-1">Partnerships</button>
+                    <button data-filter="education" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all bg-white text-gray-500 hover:text-fpso-dark border border-gray-200 hover:border-fpso-dark col-span-1">Education</button>
+                </div>
+            </div>
+
+            <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-group">
+                
+                <article class="news-item stagger-item flex flex-col bg-white rounded-[2rem] shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border-t-4 border-fpso-green group cursor-pointer" data-category="technology" onclick="openNewsModal('news-1')">
+                    <div class="relative overflow-hidden h-52 flex-shrink-0">
+                        <img src="Picha/1.jpeg" alt="AI Seminar" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-[10s]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fpso-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-fpso-green shadow-sm">Technology</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <time class="block text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest"><i class="fa-regular fa-calendar text-fpso-green mr-2"></i> October 26, 2025</time>
+                        <h3 class="text-xl font-black text-fpso-dark mb-4 group-hover:text-fpso-green transition-colors leading-tight">AI in Procurement: The Future is Now</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3 text-justify flex-grow">FPSSA hosted a groundbreaking seminar exploring the impact of Artificial Intelligence on modern procurement practices, featuring insights from leading industry experts.</p>
+                        <div class="mt-auto inline-flex items-center text-fpso-dark font-bold text-xs uppercase tracking-widest group-hover:text-fpso-green transition-colors">
+                            Read Full Story <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-item stagger-item flex flex-col bg-white rounded-[2rem] shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border-t-4 border-fpso-dark group cursor-pointer" data-category="achievement" onclick="openNewsModal('news-2')">
+                    <div class="relative overflow-hidden h-52 flex-shrink-0">
+                        <img src="Picha/7sss.jpeg" alt="Student Awards" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-[10s]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fpso-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-fpso-dark shadow-sm">Achievement</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <time class="block text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest"><i class="fa-regular fa-calendar text-fpso-dark mr-2"></i> September 15, 2025</time>
+                        <h3 class="text-xl font-black text-fpso-dark mb-4 group-hover:text-fpso-green transition-colors leading-tight">Student Procurement Awards 2025</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3 text-justify flex-grow">We celebrated our brightest talents at the annual awards ceremony, recognizing outstanding academic performance and innovative project contributions.</p>
+                        <div class="mt-auto inline-flex items-center text-fpso-dark font-bold text-xs uppercase tracking-widest group-hover:text-fpso-dark transition-colors">
+                            Read Full Story <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="news-item stagger-item flex flex-col bg-white rounded-[2rem] shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border-t-4 border-fpso-yellow group cursor-pointer" data-category="partnership" onclick="openNewsModal('news-3')">
+                    <div class="relative overflow-hidden h-52 flex-shrink-0">
+                        <img src="IMG/2024(3).jpg" alt="Corporate Partner" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-[10s]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fpso-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-fpso-yellow shadow-sm">Partnership</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <time class="block text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest"><i class="fa-regular fa-calendar text-fpso-yellow mr-2"></i> August 01, 2024</time>
+                        <h3 class="text-xl font-black text-fpso-dark mb-4 group-hover:text-fpso-yellow transition-colors leading-tight">New Corporate Partner Announced</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3 text-justify flex-grow">Exciting news! We're thrilled to announce a strategic partnership with Global Supply Solutions, opening new doors for internships and exclusive insights.</p>
+                        <div class="mt-auto inline-flex items-center text-fpso-dark font-bold text-xs uppercase tracking-widest group-hover:text-fpso-yellow transition-colors">
+                            Read Full Story <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-item stagger-item flex flex-col bg-white rounded-[2rem] shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border-t-4 border-gray-400 group cursor-pointer" data-category="education" onclick="openNewsModal('news-4')">
+                    <div class="relative overflow-hidden h-52 flex-shrink-0">
+                        <img src="picha/5.jpeg" alt="Sustainability Workshop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-[10s]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fpso-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-gray-600 shadow-sm">Education</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <time class="block text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest"><i class="fa-regular fa-calendar text-gray-400 mr-2"></i> July 10, 2024</time>
+                        <h3 class="text-xl font-black text-fpso-dark mb-4 group-hover:text-gray-600 transition-colors leading-tight">Sustainability in Procurement</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3 text-justify flex-grow">Our latest workshop focused on integrating sustainable practices into procurement, equipping students with the knowledge to drive environmentally responsible supply chains.</p>
+                        <div class="mt-auto inline-flex items-center text-fpso-dark font-bold text-xs uppercase tracking-widest group-hover:text-gray-600 transition-colors">
+                            Read Full Story <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-item stagger-item flex flex-col bg-white rounded-[2rem] shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border-t-4 border-fpso-green group cursor-pointer" data-category="education" onclick="openNewsModal('news-5')">
+                    <div class="relative overflow-hidden h-52 flex-shrink-0">
+                        <img src="picha/8.jpeg" alt="Networking Event" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-[10s]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fpso-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-fpso-green shadow-sm">Networking</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <time class="block text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest"><i class="fa-regular fa-calendar text-fpso-green mr-2"></i> November 20, 2023</time>
+                        <h3 class="text-xl font-black text-fpso-dark mb-4 group-hover:text-fpso-green transition-colors leading-tight">Industry Networking Forum</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3 text-justify flex-grow">The forum connected students with over 30 industry leaders, facilitating invaluable discussions on career paths and emerging industry trends.</p>
+                        <div class="mt-auto inline-flex items-center text-fpso-dark font-bold text-xs uppercase tracking-widest group-hover:text-fpso-green transition-colors">
+                            Read Full Story <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+                
+            </div>
+
+            <div id="news-no-results" class="hidden text-center py-24">
+                <div class="w-20 h-20 bg-white shadow-md rounded-full flex items-center justify-center mx-auto mb-6 text-gray-300 text-3xl">
+                    <i class="fa-solid fa-newspaper"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-fpso-dark mb-2">No updates found</h3>
+                <p class="text-gray-500">Try adjusting your filters or searching for different keywords.</p>
+            </div>
+
+            <div class="text-center mt-16 reveal-on-scroll">
+                <button class="group px-10 py-4 bg-white border border-gray-200 text-fpso-dark font-bold rounded-full hover:border-fpso-dark hover:bg-fpso-dark hover:text-white transition-all duration-300 shadow-sm hover:shadow-xl">
+                    Load More News <i class="fa-solid fa-rotate-right ml-2 group-hover:rotate-180 transition-transform duration-500"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 relative z-10 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 max-w-5xl reveal-on-scroll">
+            <div class="bg-fpso-green rounded-[3rem] p-10 lg:p-16 text-center text-white relative overflow-hidden shadow-2xl">
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-fpso-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <h3 class="text-3xl lg:text-5xl font-black mb-4 relative z-10">Get the Executive Briefing.</h3>
+                <p class="text-white/80 mb-8 max-w-2xl mx-auto text-sm lg:text-base relative z-10">
+                    Join 5,000+ students and procurement professionals receiving our weekly digest of industry news, policy updates, and chapter milestones directly to their inbox.
+                </p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto relative z-10">
+                    <input type="email" placeholder="Enter your email address..." class="flex-grow px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:border-white transition-colors" required>
+                    <button type="submit" class="px-8 py-4 bg-fpso-yellow text-fpso-dark font-black uppercase tracking-widest text-xs rounded-full hover:bg-white transition-colors shadow-lg">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <div id="news-modal" class="fixed top-[100px] lg:top-[140px] left-0 right-0 bottom-0 z-40 hidden bg-fpso-dark/80 backdrop-blur-md flex items-center justify-center p-4 lg:p-8 transition-opacity opacity-0 duration-300">
+        
+        <div id="news-modal-content" class="bg-white w-full max-w-4xl h-full lg:h-[90%] shadow-2xl flex flex-col transform scale-95 transition-all duration-300 rounded-[2rem] lg:rounded-[3rem] overflow-hidden relative">
+            
+            <button onclick="closeNewsModal()" class="absolute top-4 right-4 lg:top-6 lg:right-6 z-50 w-10 h-10 bg-black/40 backdrop-blur-md text-white rounded-full flex items-center justify-center hover:bg-fpso-dark transition-all shadow-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="relative h-48 lg:h-72 flex-shrink-0 bg-fpso-dark">
+                <img id="modal-img" src="" class="w-full h-full object-cover opacity-90 mix-blend-overlay">
+                <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+            </div>
+
+            <div class="flex-grow overflow-y-auto modal-scroll px-6 lg:px-16 pb-12 relative z-10 -mt-12 lg:-mt-16 bg-white rounded-t-[2rem] lg:rounded-t-[3rem]">
+                <div class="pt-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span id="modal-category" class="bg-fpso-utility text-fpso-dark px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-gray-200"></span>
+                        <time id="modal-date" class="text-gray-400 text-[10px] font-bold uppercase tracking-widest"></time>
+                    </div>
+                    
+                    <h2 id="modal-title" class="text-3xl lg:text-4xl font-black text-fpso-dark leading-[1.2] mb-8 tracking-tight"></h2>
+                    
+                    <div class="flex items-center gap-4 mb-8 pb-8 border-b border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-fpso-green/10 flex items-center justify-center text-fpso-green">
+                            <i class="fa-solid fa-feather"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-fpso-dark">FPSSA Editorial Desk</p>
+                            <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Official Publication</p>
+                        </div>
+                    </div>
+
+                    <div id="modal-text" class="text-gray-600 text-base leading-relaxed space-y-5 text-justify">
+                    </div>
+
+                    <div class="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Share Article</span>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#0077b5] transition-colors shadow-sm"><i class="fa-brands fa-linkedin-in text-xs"></i></button>
+                            <button class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#25D366] transition-colors shadow-sm"><i class="fa-brands fa-whatsapp text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="animation.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        const newsDatabase = {
+            'news-1': {
+                title: "AI in Procurement: The Future is Now",
+                category: "Technology",
+                date: "October 26, 2025",
+                img: "picha/6.jpeg",
+                content: `
+                    <p class="text-lg font-medium text-fpso-dark mb-6">Artificial Intelligence is no longer a concept for the future; it is fundamentally reshaping how we handle procurement in Tanzania today.</p>
+                    <p>During our recent high-level seminar at the Mwanza Chapter, industry experts demonstrated how predictive analytics can forecast supply shortages months in advance, allowing for agile strategic adjustments.</p>
+                    <h4 class="text-fpso-dark font-bold text-xl mt-8 mb-3">The Automated Vendor</h4>
+                    <p>The event highlighted key tools that modern students must master to remain competitive, including automated vendor scoring algorithms and blockchain-based smart contracts.</p>
+                    <blockquote class="border-l-4 border-fpso-green pl-4 my-6 italic text-lg text-gray-500 bg-slate-50 py-3 pr-3 rounded-r-xl">
+                        "The modern procurement officer is no longer just a buyer; they are part strategist and part data scientist."
+                    </blockquote>
+                    <p><strong>Key Seminar Takeaways:</strong></p>
+                    <ul class="list-none space-y-2 mt-3">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-fpso-green mt-1 mr-3"></i> Real-time supply chain monitoring demonstration.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-fpso-green mt-1 mr-3"></i> The ethics of AI in public tender evaluation.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-fpso-green mt-1 mr-3"></i> A strategic roadmap for students to acquire digital skills.</li>
+                    </ul>
+                `
+            },
+            'news-2': {
+                title: "Student Procurement Awards 2025",
+                category: "Achievement",
+                date: "September 15, 2025",
+                img: "picha/8.jpeg",
+                content: `
+                    <p class="text-lg font-medium text-fpso-dark mb-6">Excellence deserves recognition. This year's FPSSA National Awards celebrated the hard work of students who went beyond the classroom to impact their local communities.</p>
+                    <p>The prestigious "Procurement Student of the Year" was awarded to a UDOM senior who designed a low-cost, highly effective inventory tracking system for a local healthcare NGO in Dodoma.</p>
+                    <div class="my-8 bg-fpso-dark text-white p-6 rounded-2xl shadow-lg text-center">
+                        <i class="fa-solid fa-trophy text-3xl text-fpso-yellow mb-3"></i>
+                        <h4 class="text-xl font-black mb-2">Grand Leadership Prize</h4>
+                        <p class="text-gray-300 text-sm">Awarded to Mwanza Chapter for outstanding local NGO supply optimization.</p>
+                    </div>
+                    <p>These applied projects demonstrate to the industry that our members are ready to solve real-world logistical problems before they even receive their degrees.</p>
+                `
+            },
+            'news-3': {
+                title: "New Corporate Partner Announced",
+                category: "Partnership",
+                date: "August 01, 2024",
+                img: "IMG/2024(3).jpg",
+                content: `
+                    <p class="text-lg font-medium text-fpso-dark mb-6">We are thrilled to announce a strategic partnership with Global Supply Solutions (GSS), opening unprecedented doors for FPSSA members.</p>
+                    <p>This Memorandum of Understanding (MOU) secures 50 exclusive internship placements annually for our top-performing students across the country.</p>
+                    <p>Furthermore, GSS executives will co-host specialized training bootcamps focused on international freight forwarding and customs regulations, giving our students a massive advantage in the job market.</p>
+                `
+            },
+            'news-4': {
+                title: "Sustainability in Procurement",
+                category: "Education",
+                date: "July 10, 2024",
+                img: "IMG/2024(5).jpg",
+                content: `
+                    <p class="text-lg font-medium text-fpso-dark mb-6">As climate change impacts global trade routes, green procurement is becoming a mandatory corporate standard.</p>
+                    <p>Our latest workshop focused on integrating sustainable practices into day-to-day procurement operations. We covered lifecycle costing, assessing the carbon footprint of tier-2 suppliers, and strategies to eliminate single-use plastics in the warehouse.</p>
+                    <p>Students were equipped with the actionable knowledge required to drive environmentally responsible supply chains upon entering the workforce.</p>
+                `
+            },
+            'news-5': {
+                title: "Industry Networking Forum",
+                category: "Networking",
+                date: "November 20, 2023",
+                img: "IMG/2024(11).jpg",
+                content: `
+                    <p class="text-lg font-medium text-fpso-dark mb-6">The most valuable asset in business is your network. The annual Industry Forum proved this once again.</p>
+                    <p>The forum connected students with over 30 industry leaders from top logistics and manufacturing firms, facilitating invaluable discussions on career paths and emerging industry trends.</p>
+                    <p>Several students secured on-the-spot interviews for graduate trainee programs, highlighting the direct career benefits of FPSSA membership.</p>
+                `
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- SEARCH & PILL LOGIC ---
+            const searchInput = document.getElementById('news-search');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const newsItems = document.querySelectorAll('.news-item');
+            const noResults = document.getElementById('news-no-results');
+
+            function filterGrid(searchTerm, categoryTerm) {
+                let hasVisible = false;
+                newsItems.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    const tags = item.dataset.tags ? item.dataset.tags.toLowerCase() : '';
+                    const itemCat = item.dataset.category ? item.dataset.category.toLowerCase() : '';
+                    
+                    let matchesSearch = searchTerm === '' || text.includes(searchTerm) || tags.includes(searchTerm);
+                    let matchesCat = !categoryTerm || categoryTerm === 'all' || itemCat === categoryTerm.toLowerCase();
+
+                    if (matchesSearch && matchesCat) {
+                        item.style.display = 'flex';
+                        hasVisible = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                if (!hasVisible) {
+                    noResults.classList.remove('hidden');
+                } else {
+                    noResults.classList.add('hidden');
+                }
+            }
+
+            if(searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    // Reset category pills to "All" when searching
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-fpso-dark', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
+                    });
+                    document.querySelector('[data-filter="all"]').classList.add('bg-fpso-dark', 'text-white', 'shadow-md');
+                    
+                    filterGrid(e.target.value.toLowerCase(), 'all');
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-fpso-dark', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
+                    btn.classList.add('bg-fpso-dark', 'text-white', 'shadow-md');
+
+                    const category = btn.dataset.filter;
+                    if(searchInput) searchInput.value = ''; 
+                    filterGrid('', category);
+                });
+            });
+        });
+
+        // --- CENTERED MODAL LOGIC ---
+        function openNewsModal(id) {
+            if(event) { event.preventDefault(); event.stopPropagation(); }
+            
+            const article = newsDatabase[id];
+            if(!article) return;
+
+            document.getElementById('modal-img').src = article.img;
+            document.getElementById('modal-title').innerText = article.title;
+            document.getElementById('modal-category').innerText = article.category;
+            document.getElementById('modal-date').innerText = article.date;
+            document.getElementById('modal-text').innerHTML = article.content;
+            
+            const modal = document.getElementById('news-modal');
+            const content = document.getElementById('news-modal-content');
+            
+            modal.classList.remove('hidden');
+            void modal.offsetWidth; // Force reflow
+            
+            modal.classList.add('opacity-100');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+            document.body.style.overflow = 'hidden'; // Lock background scroll
+        }
+
+        function closeNewsModal() {
+            const modal = document.getElementById('news-modal');
+            const content = document.getElementById('news-modal-content');
+            
+            modal.classList.remove('opacity-100');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => { 
+                modal.classList.add('hidden'); 
+                document.body.style.overflow = 'auto'; // Unlock scroll
+            }, 300); 
+        }
+    </script>
+</body>
+</html>
