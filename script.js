@@ -26,18 +26,20 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="bg-fpso-utility border-b border-gray-200">
             <div class="container mx-auto px-4 md:px-6 py-1.5 lg:py-2.5 flex flex-wrap justify-center sm:justify-end items-center gap-4 sm:gap-6 text-[10px] sm:text-xs font-semibold text-fpso-dark">
                 
-                <span class="flex items-center space-x-1.5 hover:text-fpso-green transition-colors cursor-pointer">
-                    <i class="fa-solid fa-envelope text-sm"></i>
-                    <span>info@fpssa.or.tz</span>
-                </span>
-                <span class="flex items-center space-x-1.5 hover:text-fpso-green transition-colors cursor-pointer">
-                    <i class="fa-solid fa-phone text-sm"></i>
-                    <span>+255 672 743 065</span>
-                </span>
-                <span class="flex items-center space-x-1.5 hover:text-fpso-green transition-colors cursor-pointer">
-                    <i class="fa-solid fa-location-dot text-sm"></i>
-                    <span>Dar es Salaam, Tanzania</span>
-                </span>
+                        <span class="flex items-center space-x-1 sm:space-x-1.5 hover:text-fpso-green transition-colors cursor-pointer text-[10px] sm:text-sm">
+                <i class="fa-solid fa-envelope text-xs sm:text-sm"></i>
+                <span>info@fpssa.or.tz</span>
+            </span>
+
+            <span class="flex items-center space-x-1 sm:space-x-1.5 hover:text-fpso-green transition-colors cursor-pointer text-[10px] sm:text-sm">
+                <i class="fa-solid fa-phone text-xs sm:text-sm"></i>
+                <span>+255 672 743 065</span>
+            </span>
+
+            <span class="flex items-center space-x-1 sm:space-x-1.5 hover:text-fpso-green transition-colors cursor-pointer text-[10px] sm:text-sm">
+                <i class="fa-solid fa-location-dot text-xs sm:text-sm"></i>
+                <span class="hidden sm:inline">Dar es Salaam, Tanzania</span>
+                <span class="sm:hidden">Dar, TZ</span> </span>
 
             </div>
         </div>

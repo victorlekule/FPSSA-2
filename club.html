@@ -175,6 +175,18 @@
                     </button>
                 </div>
 
+                <div class="club-card stagger-item bg-white p-5 sm:p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border-t-4 border-fpso-dark relative overflow-hidden group">
+                    <div class="flex items-start justify-between mb-4 sm:mb-6 relative z-10">
+                        <div class="w-12 sm:w-14 h-12 sm:h-14 bg-fpso-dark/10 rounded-2xl flex items-center justify-center text-fpso-dark text-xl sm:text-2xl group-hover:bg-fpso-dark group-hover:text-white transition-colors duration-300"><i class="fa-solid fa-microphone"></i></div>
+                        <span class="bg-fpso-utility text-fpso-dark text-[8px] sm:text-[10px] font-black px-2 sm:px-3 py-0.5 sm:py-1 rounded-md uppercase tracking-widest border border-gray-200">Active</span>
+                    </div>
+                    <h3 class="text-lg sm:text-2xl font-bold text-fpso-dark mb-1 sm:mb-2 relative z-10">SAUTI CLUB</h3>
+                    <p class="text-gray-500 text-xs sm:text-sm mb-6 sm:mb-8 flex items-center relative z-10 font-medium"><i class="fa-solid fa-location-dot mr-2 text-fpso-dark"></i> Dar es Salaam</p>
+                    <button onclick="openModal('modal-sauti')" class="block w-full py-2 sm:py-3 text-center border-2 border-fpso-utility bg-fpso-utility text-fpso-dark font-bold rounded-xl hover:bg-fpso-dark hover:border-fpso-dark hover:text-white transition-all duration-300 relative z-10 text-xs sm:text-sm tracking-wide">
+                        View Chapter <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
             </div>
 
             <div id="no-results" class="hidden text-center py-20">
@@ -536,6 +548,36 @@
                         <div class="relative"><div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-fpso-green border-4 border-white shadow-sm"></div><h4 class="font-bold text-fpso-dark text-xl">Tanzania Tobacco Board</h4><div class="flex items-center gap-3 mb-4 mt-1"><p class="text-xs text-fpso-green font-bold uppercase tracking-wider"><i class="fa-solid fa-location-dot mr-1"></i> Morogoro Office</p><span class="text-gray-300">|</span><p class="text-[10px] text-gray-500 font-black uppercase tracking-widest"><i class="fa-regular fa-calendar mr-1"></i> Jun 12, 2025</p></div><div class="bg-fpso-utility p-4 lg:p-5 rounded-2xl border border-gray-100 flex flex-col sm:flex-row gap-5 items-start hover:shadow-md transition-shadow"><a href="IMG/2022(4).jpeg" data-fancybox="mum-tours" class="relative w-full sm:w-48 h-32 flex-shrink-0 rounded-xl overflow-hidden group cursor-zoom-in shadow-sm"><img src="IMG/2022(4).jpeg" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors"></div><div class="absolute bottom-2 right-2 bg-fpso-dark/70 backdrop-blur-sm w-8 h-8 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm"></i></div></a><div><p class="text-sm text-gray-700 leading-relaxed text-justify"><strong class="text-fpso-dark block mb-1">What We Learned:</strong> Specialized supply chain models for cash crops, quality grading procurement systems, and agricultural warehouse curing logistics.</p></div></div></div>
                         <div class="relative"><div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-fpso-dark border-4 border-white shadow-sm"></div><h4 class="font-bold text-fpso-dark text-xl">Morogoro Municipal Council</h4><div class="flex items-center gap-3 mb-4 mt-1"><p class="text-xs text-gray-500 font-bold uppercase tracking-wider"><i class="fa-solid fa-location-dot mr-1"></i> Municipal HQ</p><span class="text-gray-300">|</span><p class="text-[10px] text-gray-500 font-black uppercase tracking-widest"><i class="fa-regular fa-calendar mr-1"></i> Mar 18, 2025</p></div><div class="bg-fpso-utility p-4 lg:p-5 rounded-2xl border border-gray-100 flex flex-col sm:flex-row gap-5 items-start hover:shadow-md transition-shadow"><a href="IMG/2022(5).jpeg" data-fancybox="mum-tours" class="relative w-full sm:w-48 h-32 flex-shrink-0 rounded-xl overflow-hidden group cursor-zoom-in shadow-sm"><img src="IMG/2022(5).jpeg" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-fpso-dark/20 group-hover:bg-transparent transition-colors"></div><div class="absolute bottom-2 right-2 bg-fpso-dark/70 backdrop-blur-sm w-8 h-8 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm"></i></div></a><div><p class="text-sm text-gray-700 leading-relaxed text-justify"><strong class="text-fpso-dark block mb-1">What We Learned:</strong> Standard tendering processes for public works and ensuring community infrastructure projects meet ethical procurement laws.</p></div></div></div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-sauti" class="fixed inset-0 z-50 hidden bg-fpso-dark/80 backdrop-blur-xl flex items-center justify-center p-4 transition-opacity opacity-0" style="transition: opacity 0.3s;">
+        <div class="bg-white rounded-[2rem] w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content-sauti">
+            <div class="h-48 lg:h-64 bg-fpso-dark relative flex-shrink-0">
+                <img src="IMG/2024(1).jpg" class="w-full h-full object-cover opacity-50 mix-blend-overlay">
+                <button onclick="closeModal('modal-sauti')" class="absolute top-6 right-6 bg-white/20 hover:bg-white text-white hover:text-fpso-dark w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-md shadow-lg z-10"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <div class="absolute bottom-6 left-8 text-white">
+                    <h2 class="text-3xl lg:text-5xl font-black mb-2">SAUT Chapter</h2>
+                    <p class="text-fpso-dark font-bold tracking-widest uppercase text-sm"><i class="fa-solid fa-location-dot mr-2"></i> Dar es Salaam</p>
+                </div>
+            </div>
+            <div class="p-8 lg:p-10 overflow-y-auto modal-scroll relative bg-white">
+                <div class="flex flex-col lg:flex-row gap-10 mb-12 border-b border-gray-100 pb-12">
+                    <div class="lg:w-2/3">
+                        <h3 class="text-2xl font-bold text-fpso-dark mb-4">About This Chapter</h3>
+                        <p class="text-gray-600 leading-relaxed text-justify mb-6">The SAUT chapter represents the voice of procurement professionals in Dar es Salaam. Our members are engaged in urban logistics, distribution networks, and strategic supply chain innovations across Tanzania's largest economic hub.</p>
+                        <a href="registation.html" class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-fpso-dark text-white font-bold hover:bg-fpso-green transition-colors shadow-lg transform hover:-translate-y-1">Apply to Join <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="lg:w-1/3 flex flex-col gap-4">
+                        <div class="bg-fpso-utility p-5 rounded-2xl border border-gray-100 flex items-center gap-4"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-fpso-dark shadow-sm"><i class="fa-solid fa-users"></i></div><div><p class="text-[10px] text-gray-400 uppercase font-black tracking-widest mb-0.5">Members</p><p class="font-bold text-fpso-dark text-xl">180+ Active</p></div></div>
+                        <div class="bg-fpso-utility p-5 rounded-2xl border border-gray-100 flex items-center gap-4"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-fpso-dark shadow-sm"><i class="fa-solid fa-calendar-check"></i></div><div><p class="text-[10px] text-gray-400 uppercase font-black tracking-widest mb-0.5">Meetings</p><p class="font-bold text-fpso-dark text-xl">Monthly</p></div></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-3 mb-8"><div class="w-10 h-10 bg-fpso-dark/10 rounded-xl flex items-center justify-center text-fpso-dark"><i class="fa-solid fa-route"></i></div><h3 class="text-2xl font-bold text-fpso-dark">Active Initiatives</h3></div>
+                    <p class="text-gray-600 leading-relaxed text-justify">SAUT chapter is committed to advancing procurement excellence through various industrial partnerships, supply chain seminars, and practical training sessions with leading organizations in Dar es Salaam.</p>
                 </div>
             </div>
         </div>
